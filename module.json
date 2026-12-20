@@ -153,8 +153,8 @@
         "PUSH the bottom screw.",
         "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "FLIP IN / OUT up to IN.",
-        "TURN HF or LF: it clicks 3 dB a step down, 2 dB up.",
+        "SET IN / OUT up to IN.",
+        "TURN HF or LF: 3 dB a click.",
         "TURN f, Q and LEVEL for the presence.",
         "LISTEN to the .Equalized flow at an M470W."
       ]
@@ -173,9 +173,9 @@
         "PUSH the bottom screw.",
         "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "FLIP IN / OUT up to IN.",
+        "SET IN / OUT up to IN.",
         "TURN the yellow HF knob a click.",
-        "FLIP + / − down to cut the presence.",
+        "SET + / − down to cut the presence.",
         "LISTEN to the .Equalized flow at an M470W."
       ]
     },
@@ -193,9 +193,9 @@
         "PUSH the bottom screw.",
         "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
-        "FLIP OUT / IN across to IN.",
+        "SET OUT / IN across to IN.",
         "TURN PRES left for presence, right for MLF.",
-        "FLIP 3K Hz / 6K Hz for the presence.",
+        "SET 3K Hz / 6K Hz for the presence.",
         "LISTEN to the .Equalized flow at an M470W."
       ]
     },
@@ -214,8 +214,8 @@
         "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH the red key to IN.",
-        "TURN a knob off OFF to cut or boost.",
-        "PUSH the green key for the mid at 3 KHz.",
+        "TURN a knob off OFF: cut or boost.",
+        "PUSH the green key: mid at 3 KHz.",
         "LISTEN to the .Equalized flow at an M470W."
       ]
     }
