@@ -6,17 +6,17 @@
  * It uses the panel of the M466, with the holes where the M466 has them. Each part has a noise reduction job
  * (Ward-Beck-Plugin-Core inserts/src/m466s.rs, spectral, Wiener type):
  *
- *   12 / 6 lamps     REDUCTION over 12 / 6 dB (the M466's LIMIT lamps)
- *   REDUCTION        the most it takes away, 0 … 40 dB (a floor, never a hard gate)        LIMIT THLD's place
- *   THLD             how far over the noise a sound must be to be kept, −10 … +20 dB         SENS's place
- *   NR lamp + key    the spectral reduction in / out                                         LIM's place
- *   RLS              how slowly a band closes after a sound, 10 ms … 1 s                     the limiter's RLS
+ *   12 / 6 lamps     REDUCTION over 12 / 6 decibels (the M466's LIMIT lamps)
+ *   REDUCTION        the most it takes away, 0 … 40 decibels (a floor, never a hard gate)        LIMIT `THLD`'s place
+ *   `THLD`             how far over the noise a sound must be to be kept, −10 … +20 decibels         SENS's place
+ *   NR lamp + key    the spectral reduction in / out                                         `LIM`'s place
+ *   `RLS`              how slowly a band closes after a sound, 10 milliseconds … 1 second                      the limiter's `RLS`
  *   LEARN            in: it learns the noise (play only the noise), out: it uses it           DS's place
- *   ADAPT            it follows the noise all the time (a steady fan, hiss, air)              GR / VU's place
+ *   ADAPT            it follows the noise all the time (a steady fan, hiss, air)              `GR` / VU (Volume Unit)'s place
  *   SMOOTH           less warble ("birdies"), more smear, 0 … 100 %                          DS-NG's place
- *   HUM lamp + key   notches on the mains and four harmonics; 50 / 60 Hz beside it           COMP's place
+ *   HUM lamp + key   notches on the mains and four harmonics; 50 / 60 hertz beside it           `COMP`'s place
  *
- * The module has no INS key (user, 2026-12-09: "the INS button can go away"). It is always in: the face sends
+ * The module has no `INS` key (user, 2026-12-09: "the `INS` button can go away"). It is always in: the face sends
  * insert: true.
  *
  * Why a separate file: each module face has its own file. Used by: index.ts.
@@ -26,7 +26,7 @@ import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 import { racks } from '../../src/audio/engine/racks';
 import { across } from '../../src/modules/insert-kit';
 
-/** The M466S panel, moved 5 mm across as the M466 is. Why: the holes are where the M466 has them. */
+/** The M466S panel, moved 5 millimetres across as the M466 is. Why: the holes are where the M466 has them. */
 const M466S_PANEL: Panel = {
   w: 57, top: 199, bottom: 20,
   items: across([
@@ -36,7 +36,7 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [11, 186.9], s: 'REDUCE', size: 2.3 },
     { kind: 'led', label: 'REDUCTION over 6 dB', at: [10.87, 181.17], colour: 'green', meter: 'led6' },
     { kind: 'text', at: [4.2, 181.17], s: '6' },
-    // REDUCTION, the NR lamp above its red key, and RLS.
+    // REDUCTION, the NR lamp above its red key, and `RLS`.
     { kind: 'knob', flute: true, key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
       scale: [[0, '0'], [10, '10'], [20, '20'], [30, '30'], [40, '40']] },
     { kind: 'text', at: [12, 154.4], s: 'REDUCTION', size: 2.3 },
@@ -46,7 +46,7 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [3, 133], s: 'NR', size: 2.3, down: true },
     { kind: 'knob', flute: true, key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'black', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
     { kind: 'text', at: [34, 134.4], s: 'RLS' },
-    // THLD.
+    // `THLD`.
     { kind: 'knob', flute: true, key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
       scale: [[-10, '-10'], [0, '0'], [10, '+10'], [20, '+20']] },
     { kind: 'text', at: [34, 169.2], s: 'THLD' },
@@ -72,22 +72,22 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [27.6, 28.6], s: '50', size: 2.2 },
     { kind: 'text', at: [40.4, 28.6], s: '60', size: 2.2 },
   ], 5),
-  // There is no INS key (user, 2026-12-09: "the INS button can go away", "and things move down"). The module is always in.
+  // There is no `INS` key (user, 2026-12-09: "the `INS` button can go away", "and things move down"). The module is always in.
 };
 
 /**
  * The M466S face. Its face shows M401 (user, 2026-12-08: "this should be called M401") and NOISE SUPPRESSOR, as the
- * WBS 401-3. It is olive green, with black fluted knobs, the red key in chrome and smoked keys
- * (css/components/insert-rack.css, 2026-12-09). Its DSP and its saved settings keep the id M466S.
+ * WBS (Ward-Beck Systems) 401-3. It is olive green, with black fluted knobs, the red key in chrome and smoked keys
+ * (css/components/insert-rack.css, 2026-12-09). Its DSP (Digital Signal Processing) and its saved settings keep the id M466S.
  *
  * Why: index.ts puts it at the end of rack 1 and rack 3.
  */
 export const M466S: InsertFace = {
   id: 'M466S', model: 'M401', label: 'Noise Suppressor', groups: [], panel: M466S_PANEL,
-  // The lamps come from the DSP. The VU shows the output (0 VU = −20 dBFS, as on the M406M).
+  // The lamps come from the DSP. The VU shows the output (0 VU = −20 decibels relative to full scale, as on the M406M).
   meters: (live) => {
     if (!live) return {};
-    // There is no INS key, so the module is always in. A module that was saved "out" is put back in.
+    // There is no `INS` key, so the module is always in. A module that was saved "out" is put back in.
     if (live.settings.insert === false) racks.set(live.id, { insert: true });
     return { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 };
   },

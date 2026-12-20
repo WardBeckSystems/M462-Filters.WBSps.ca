@@ -6,39 +6,39 @@
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
-import { inY, inRow, vKnob, vPush, vText, vWire, DROP, vElbow, GAIN14, dB, Hz, HF_AT, LF_AT, downAt, V176 } from './kit';
+import { inY, inRow, pluginKnob, pluginPush, pluginText, pluginWire, DROP, pluginElbow, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
 
 /** The distance in plugin units from the MID frequency down to its Q knob. Why: the Q is under its frequency, with a wire to it. */
-const Q_UNDER = 52;
+const QUALITY_UNDER = 52;
 
-/** The window of the M462A panel (editor.rs, 176 × 770 units from the photo): HF red, MID yellow, LF green, OPAMP SAT, EQ IN at the bottom. Why: the gains line up with HF_AT and LF_AT. */
-const A_WIN = { top: 172, bottom: 35 };
-const A_HF = downAt(V176, A_WIN, HF_AT), A_LF = downAt(V176, A_WIN, LF_AT), A_MID = (A_HF + A_LF) / 2;
+/** The window of the M462A panel (editor.rs, 176 × 770 units from the photo): HF red, MID yellow, LF green, OPAMP SAT, `EQ` IN at the bottom. Why: the gains line up with HIGH_FREQUENCY_AT and LOW_FREQUENCY_AT. */
+const WINDOW = { top: 172, bottom: 35 };
+const HIGH_DOWN = downAt(V176, WINDOW, HIGH_FREQUENCY_AT), LOW_DOWN = downAt(V176, WINDOW, LOW_FREQUENCY_AT), MIDDLE_DOWN = (HIGH_DOWN + LOW_DOWN) / 2;
 const M462A_PANEL: Panel = {
-  w: +(176 * V176.k).toFixed(2), ...A_WIN,
+  w: +(176 * V176.k).toFixed(2), ...WINDOW,
   items: [
     // The gains are on the right, as on the M462 and M462B. The shape keys and the Qs are on the left, the side of
     // the filter (user, 2026-12-04).
-    ...vElbow(V176, [50, A_HF - DROP], [126, A_HF], 'HF'),
-    vKnob(V176, dB('hf_gain_db', 14), 126, A_HF, false, 'red', GAIN14, 11),
-    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 50, A_HF - DROP, false, 'white'),
-    vText(V176, 50, A_HF - DROP - 21, 'SHELF', 8.5), vText(V176, 50, A_HF - DROP + 21, '10k / 3k', 8),
-    ...vElbow(V176, [50, A_MID - DROP], [126, A_MID], 'MID'),
-    vWire(V176, [50, A_MID - DROP], [50, A_MID - DROP + Q_UNDER]),
-    vKnob(V176, Hz('mid_hz', 200, 7000), 50, A_MID - DROP, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
-    vKnob(V176, dB('mid_gain_db', 14), 126, A_MID, false, 'yellow', GAIN14, 11),
-    vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, A_MID - DROP + Q_UNDER, false, 'black', [[0, '.6'], [1, '2.5']], 6),
-    vText(V176, 50, A_MID - DROP + Q_UNDER + 32, 'Q', 10),
-    ...vElbow(V176, [50, A_LF - DROP], [126, A_LF], 'LF'),
-    vWire(V176, [50, A_LF - DROP], [50, A_LF - DROP + 62]),
-    vKnob(V176, dB('lf_gain_db', 14), 126, A_LF, false, 'green', GAIN14, 11),
-    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 50, A_LF - DROP, false, 'white'),
-    vText(V176, 50, A_LF - DROP - 21, '50 / 150', 8.5),
-    vPush(V176, 'lf_shelf', 'LF SHELF', 50, A_LF - DROP + 62, false, 'white'),
-    vText(V176, 50, A_LF - DROP + 83, 'LF SHELF', 8.5),
+    ...pluginElbow(V176, [50, HIGH_DOWN - DROP], [126, HIGH_DOWN], 'HF'),
+    pluginKnob(V176, decibelRange('hf_gain_db', 14), 126, HIGH_DOWN, false, 'red', GAIN14, 11),
+    pluginPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 50, HIGH_DOWN - DROP, false, 'white'),
+    pluginText(V176, 50, HIGH_DOWN - DROP - 21, 'SHELF', 8.5), pluginText(V176, 50, HIGH_DOWN - DROP + 21, '10k / 3k', 8),
+    ...pluginElbow(V176, [50, MIDDLE_DOWN - DROP], [126, MIDDLE_DOWN], 'MID'),
+    pluginWire(V176, [50, MIDDLE_DOWN - DROP], [50, MIDDLE_DOWN - DROP + QUALITY_UNDER]),
+    pluginKnob(V176, frequencyRange('mid_hz', 200, 7000), 50, MIDDLE_DOWN - DROP, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
+    pluginKnob(V176, decibelRange('mid_gain_db', 14), 126, MIDDLE_DOWN, false, 'yellow', GAIN14, 11),
+    pluginKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, MIDDLE_DOWN - DROP + QUALITY_UNDER, false, 'black', [[0, '.6'], [1, '2.5']], 6),
+    pluginText(V176, 50, MIDDLE_DOWN - DROP + QUALITY_UNDER + 32, 'Q', 10),
+    ...pluginElbow(V176, [50, LOW_DOWN - DROP], [126, LOW_DOWN], 'LF'),
+    pluginWire(V176, [50, LOW_DOWN - DROP], [50, LOW_DOWN - DROP + 62]),
+    pluginKnob(V176, decibelRange('lf_gain_db', 14), 126, LOW_DOWN, false, 'green', GAIN14, 11),
+    pluginPush(V176, 'lf_150', 'LF 150 (out: 50)', 50, LOW_DOWN - DROP, false, 'white'),
+    pluginText(V176, 50, LOW_DOWN - DROP - 21, '50 / 150', 8.5),
+    pluginPush(V176, 'lf_shelf', 'LF SHELF', 50, LOW_DOWN - DROP + 62, false, 'white'),
+    pluginText(V176, 50, LOW_DOWN - DROP + 83, 'LF SHELF', 8.5),
     // OPAMP SAT is to the left of the HF gain, below the HF key. The LF gain, on its line, uses the old place at the bottom.
-    vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 50, A_HF + 14, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
-    vText(V176, 50, A_HF + 64, 'OPAMP SAT', 8.5),
+    pluginKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 50, HIGH_DOWN + 14, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
+    pluginText(V176, 50, HIGH_DOWN + 64, 'OPAMP SAT', 8.5),
     ...inRow(+(176 * V176.k).toFixed(2), inY({ top: 172, bottom: 35 }), 'eq_in', 'EQ IN'),
   ],
 };
