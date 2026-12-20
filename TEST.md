@@ -1,6 +1,7 @@
 # Test: FILTERS bucket
 
-The M464, M404, M462, M462A, M462B, M402B and M466S as inserts on the inputs of the router.
+The M464, M404, M462, M462A, M462B, M402B and M466S as inserts on the inputs of the router, and the McCurdy filters
+(M462D EQ155D, M462N EQ155A, M462S EQ150, M462T three-band) in FILTERS rack 6.
 
 ## Automated test
 
@@ -16,7 +17,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 | Check | What it checks |
 |---|---|
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
-| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. Buckets 2 and 3 are opened too, and each of their modules shows. No part is outside its module. No script error. |
+| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. Buckets 2, 3 and 6 are opened too, and each of their modules shows (6: the M462D, M462N, M462S and M462T). No part is outside its module. No script error. |
 | `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
 Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
@@ -36,6 +37,9 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 5. Hold a model number for 0.6 s. Make sure that the module goes to the first place, and that its deep settings
    (IN VU, PREAMP, the curve, SETTINGS, OUT VU) fill the rest. Hold it again or push Escape to go back.
 6. Rest the pointer on a control. Make sure that its `/api/racks` call shows.
+7. Open FILTERS 6 (the McCurdy filters). On an EQ155D or EQ155A, flip IN / OUT up to IN and turn HF one click at a
+   time: each click is 3 dB of cut at 10 kHz to the left of 0, 2 dB of boost at 15 kHz to the right. Flip 60 Hz Rej
+   up: a 60 Hz tone drops about 40 dB. Flip IN / OUT down: the audio passes untouched.
 
 Last test by hand: not recorded.
 

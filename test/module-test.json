@@ -2,7 +2,8 @@
   "views": [
     {"view": "filters", "minModules": 10, "models": ["M464", "M462", "M404", "M462A", "M462B", "M402B"]},
     {"view": "filters", "tab": 2, "minModules": 10, "models": ["M404", "M462A", "M462B"]},
-    {"view": "filters", "tab": 3, "minModules": 10, "models": ["M404", "M402B", "M401"]}
+    {"view": "filters", "tab": 3, "minModules": 10, "models": ["M404", "M402B", "M401"]},
+    {"view": "filters", "tab": 6, "minModules": 10, "models": ["M462D", "M462N", "M462S", "M462T"]}
   ],
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}
