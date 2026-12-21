@@ -126,25 +126,28 @@ export const M462N: InsertFace = equaliser155('M462N', 'EQ155A');
 /** The McCurdy EQ155D (woodgrain). */
 export const M462D: InsertFace = equaliser155('M462D', 'EQ155D');
 
-/** The EQ150 panel (the three EQ150 photos): the badge at the top, HF, PRES / MLF, the 3K / 6K toggle, LF, IN / OUT. */
+/**
+ * The EQ150 panel (the three EQ150 photos): the badge at the top, HF, PRES / MLF, the 3K / 6K toggle, LF, IN / OUT.
+ * Everything on the centre line of the panel, 26.8 (user, 2026-12-20: "the knobs need to be centered").
+ */
 const EQ150_PANEL: Panel = {
   w: WIDTH, top: TOP, bottom: BOTTOM,
   items: [
-    badge([27, 166], 14),
-    text('−', [10.5, 155.5], 3.2), text('+', [47.5, 155.5], 3.2),
-    stepped('high_step', 'HF', SHELF_LEGENDS, [31, 141], 16.5, (position) => `HF ${SHELF_MEANING[position]}`),
-    text('HF', [24.5, 129], 2.8),
-    text('+', [10.5, 119.5], 3.2), text('+', [47.5, 119.5], 3.2),
-    stepped('presence_step', 'PRES', PRESENCE_LEGENDS, [31, 106], 16.5, (position) => (position < 4 ? `PRES +${PRESENCE_LEGENDS[position]} dB` : position > 4 ? `MLF +${PRESENCE_LEGENDS[position]} dB` : '0')),
-    text('PRES', [11, 95], 2.8), text('MLF', [46, 95], 2.8),
-    text('3K Hz', [12, 86.5], 2.6), text('6K Hz', [45, 86.5], 2.6),
-    { kind: 'push', key: 'presence_high', label: 'PRES 3K Hz / 6K Hz', at: [29, 86.5], d: 5.2, colour: 'black' },
-    text('−', [10.5, 76], 3.2), text('+', [47.5, 76], 3.2),
-    stepped('low_step', 'LF', SHELF_LEGENDS, [31, 62.5], 16.5, (position) => `LF ${SHELF_MEANING[position]}`),
-    text('LF', [24.5, 50.5], 2.8),
-    text('OUT', [14, 44], 2.8), text('IN', [44, 44], 2.8),
-    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [29, 44], d: 5.2, colour: 'black' },
-    modelSlot([27, 35]),
+    badge([26.8, 166], 14),
+    text('−', [8.3, 155.5], 3.2), text('+', [45.3, 155.5], 3.2),
+    stepped('high_step', 'HF', SHELF_LEGENDS, [26.8, 141], 16.5, (position) => `HF ${SHELF_MEANING[position]}`),
+    text('HF', [26.8, 129], 2.8),
+    text('+', [8.3, 119.5], 3.2), text('+', [45.3, 119.5], 3.2),
+    stepped('presence_step', 'PRES', PRESENCE_LEGENDS, [26.8, 106], 16.5, (position) => (position < 4 ? `PRES +${PRESENCE_LEGENDS[position]} dB` : position > 4 ? `MLF +${PRESENCE_LEGENDS[position]} dB` : '0')),
+    text('PRES', [8.8, 95], 2.8), text('MLF', [44.8, 95], 2.8),
+    text('3K Hz', [9.8, 86.5], 2.6), text('6K Hz', [43.8, 86.5], 2.6),
+    { kind: 'push', key: 'presence_high', label: 'PRES 3K Hz / 6K Hz', at: [26.8, 86.5], d: 5.2, colour: 'black' },
+    text('−', [8.3, 76], 3.2), text('+', [45.3, 76], 3.2),
+    stepped('low_step', 'LF', SHELF_LEGENDS, [26.8, 62.5], 16.5, (position) => `LF ${SHELF_MEANING[position]}`),
+    text('LF', [26.8, 50.5], 2.8),
+    text('OUT', [11.8, 44], 2.8), text('IN', [41.8, 44], 2.8),
+    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [26.8, 44], d: 5.2, colour: 'black' },
+    modelSlot([26.8, 35]),
   ],
 };
 
