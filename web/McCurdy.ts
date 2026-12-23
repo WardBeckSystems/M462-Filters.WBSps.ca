@@ -56,13 +56,13 @@ const BADGE = '<svg class="mc-face-badge" viewBox="0 0 44 18" aria-hidden="true"
   + '<text x="29" y="8.4" font-family="Georgia, \'Times New Roman\', serif" font-size="5" font-weight="700" fill="currentColor" text-anchor="middle">c CURDY</text>'
   + '<path d="M20.5 10.4H38" stroke="currentColor" stroke-width="0.9"/></svg>';
 /**
- * Gives the html parts of a McCurdy face: the badge, and the McCurdy model silk-screened on the face, which carries
- * data-homage (the model of the original, as the homage faces of the LEITCH look do). Why: the face keeps the McCurdy
- * number while its rack id is the Ward-Beck one.
+ * Gives the html parts of a McCurdy face: the badge, and the McCurdy model silk-screened on the face. Why: the face keeps
+ * the McCurdy number while its rack id is the Ward-Beck one. The data-homage mark is not on this text but on the
+ * number in the module's top (the face's `homage`, set by the shell's insert-rack.ts, as on every homage face).
  */
-const faceHtml = (homage: string) => () => ({
+const faceHtml = (model: string) => () => ({
   badge: BADGE,
-  model: `<span class="ir-t mc-face-model" data-homage="${homage}" style="font-size:calc(var(--u) * 3.9)">${homage}</span>`,
+  model: `<span class="ir-t mc-face-model" style="font-size:calc(var(--u) * 3.9)">${model}</span>`,
 });
 /** The model slot: html key "model". */
 const modelSlot = (at: [number, number]): PanelItem => ({ kind: 'html', key: 'model', at, w: 22 });
@@ -118,7 +118,7 @@ const EQ155_GROUPS: InsertFace['groups'] = [
 
 /** Gives the EQ155 face `model` (EQ155A or EQ155D) as rack module `id`. */
 const equaliser155 = (id: string, model: string): InsertFace => ({
-  id, label: `McCURDY FILTER ${model}`, panel: equaliser155Panel(model), groups: EQ155_GROUPS, html: faceHtml(model),
+  id, label: `McCURDY FILTER ${model}`, panel: equaliser155Panel(model), groups: EQ155_GROUPS, html: faceHtml(model), homage: model,
 });
 
 /** The McCurdy EQ155A (navy). */
@@ -153,7 +153,7 @@ const EQ150_PANEL: Panel = {
 
 /** The McCurdy EQ150 (silver, blue silk-screen). */
 export const M462S: InsertFace = {
-  id: 'M462S', label: 'McCURDY FILTER EQ150', panel: EQ150_PANEL, html: faceHtml('EQ150'),
+  id: 'M462S', label: 'McCURDY FILTER EQ150', panel: EQ150_PANEL, html: faceHtml('EQ150'), homage: 'EQ150',
   groups: [
     { title: 'EQ150', ctls: [
       { kind: 'steps', key: 'high_step', label: 'HF', legends: SHELF_LEGENDS },
