@@ -6,7 +6,7 @@
  * kit keeps the parts the same across the rack.
  *
  * Used by: the face files of this repository, and src/modules/insert-kit.ts and src/modules/insert-faces.ts (the shell's
- * re-export of `inY`).
+ * re-export of `inRowHeight`).
  */
 
 import type { PanelItem, PanelKnob } from '../../src/modules/insert-rack';
@@ -34,7 +34,7 @@ export const cut = (key: string, label: string, legends: string[], at: [number, 
  */
 export const IN_AT = 0.962;
 /** Gives the height in millimetres of the IN row on panel `panel`. Why: the faces and insert-kit.ts place the IN key with it. */
-export const inY = (panel: { top: number; bottom: number }) => +(panel.top - IN_AT * (panel.top - panel.bottom)).toFixed(2);
+export const inRowHeight = (panel: { top: number; bottom: number }) => +(panel.top - IN_AT * (panel.top - panel.bottom)).toFixed(2);
 /**
  * Writes `EQ` letter over letter, to the left of the key at `keyAcross`.
  *

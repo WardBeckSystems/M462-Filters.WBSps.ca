@@ -580,7 +580,7 @@ Insert id: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S`, in the
 | `const hzs` | [web/kit.ts](web/kit.ts) | Gives the legends of a list of frequencies in Hz (1000 → "1k"); position `off` reads "OFF". |
 | `const cut` | [web/kit.ts](web/kit.ts) | Makes an eleven-position cut switch, drawn as its knob. |
 | `const IN_AT` | [web/kit.ts](web/kit.ts) | The height of the IN row as a fraction of the panel, from the top. |
-| `const inY` | [web/kit.ts](web/kit.ts) | Gives the height in mm of the IN row on panel `p`. |
+| `const inRowHeight` | [web/kit.ts](web/kit.ts) | Gives the height in mm of the IN row on panel `p`. |
 | `const eq` | [web/kit.ts](web/kit.ts) | Writes "EQ" letter over letter, to the left of the key at `keyX`. |
 | `const keyName` | [web/kit.ts](web/kit.ts) | Writes the short name `s` of a module letter over letter beside its on key at `at` (left of it, or `right`), the gap `gap` mm from the key's centre: EQ on the … |
 | `const inRow` | [web/kit.ts](web/kit.ts) | Makes the IN row of a panel `w` mm wide: "EQ", the key, a wire, and the lamp. |
@@ -717,7 +717,7 @@ node tools/module-test.mjs Filters.WBSps.ca
 
 The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
 settings. The M466S gets `across` from the shell (`src/modules/insert-kit.ts`). Other racks get the M462, M462A,
-M462B and `inY` from the shell (`src/modules/insert-faces.ts`, `src/modules/insert-kit.ts`).
+M462B and `inRowHeight` from the shell (`src/modules/insert-faces.ts`, `src/modules/insert-kit.ts`).
 
 ## Licence
 

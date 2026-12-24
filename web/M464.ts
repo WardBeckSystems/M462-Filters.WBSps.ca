@@ -38,11 +38,11 @@ const M464_PANEL: Panel = {
 export const M464: InsertFace = {
   id: 'M464', label: 'HP / LP Filter', panel: M464_PANEL,
   groups: [
-    { title: 'LF CUT', ctls: [
+    { title: 'LF CUT', controls: [
       { kind: 'key', key: 'lf_in', label: 'LF', title: 'LF CUT in' },
       { kind: 'steps', key: 'lf', label: 'LF Hz', legends: frequencyLegends([27, 45, 70, 100, 150, 220, 330, 500, 1000, 2000, 4000]) },
     ] },
-    { title: 'HF CUT', ctls: [
+    { title: 'HF CUT', controls: [
       { kind: 'key', key: 'hf_in', label: 'HF', title: 'HF CUT in' },
       { kind: 'steps', key: 'hf', label: 'HF Hz', legends: frequencyLegends([500, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000]) },
     ] },

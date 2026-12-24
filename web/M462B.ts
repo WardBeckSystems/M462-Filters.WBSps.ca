@@ -6,7 +6,7 @@
  */
 
 import type { InsertFace, Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
-import { inY, inRow, pluginKnob, pluginText, pluginWire, DROP, pluginElbow, gains, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
+import { inRowHeight, inRow, pluginKnob, pluginText, pluginWire, DROP, pluginElbow, gains, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
 
 /** The Q scale legends of the M462B (editor.rs, 176 × 770 units from the photo: HF red, HMF amber, LMF yellow, LF green, `EQ` IN at the bottom). Why: the two Q knobs share it. */
 const QUALITY_LEGENDS: [number, string][] = [[0, '.5'], [1, '3']];
@@ -38,7 +38,7 @@ const M462B_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), ...WINDOW,
   items: [
     ...gains(HIGH_DOWN, (LOW_DOWN - HIGH_DOWN) / 3, 4).flatMap((gainDown, bandIndex) => band(BANDS[bandIndex], gainDown)),
-    ...inRow(+(176 * V176.k).toFixed(2), inY({ top: 172, bottom: 18 }), 'eq_in', 'EQ IN'),
+    ...inRow(+(176 * V176.k).toFixed(2), inRowHeight({ top: 172, bottom: 18 }), 'eq_in', 'EQ IN'),
   ],
 };
 
@@ -46,21 +46,21 @@ const M462B_PANEL: Panel = {
 export const M462B: InsertFace = {
   id: 'M462B', label: 'Parametric EQ', inKey: 'eq_in', panel: M462B_PANEL,
   groups: [
-    { title: 'LF', ctls: [
+    { title: 'LF', controls: [
       { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 9, label: 'Hz', min: 30, max: 400, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'LMF', ctls: [
+    { title: 'LMF', controls: [
       { kind: 'knob', key: 'lmf_hz', cap: 'yellow', ticks: 9, label: 'Hz', min: 150, max: 2000, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'lmf_q', ticks: 6, label: 'Q', min: 0.5, max: 3, step: 0.05 },
       { kind: 'knob', key: 'lmf_gain_db', cap: 'yellow', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'HMF', ctls: [
+    { title: 'HMF', controls: [
       { kind: 'knob', key: 'hmf_hz', cap: 'amber', ticks: 9, label: 'Hz', min: 800, max: 8000, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'hmf_q', ticks: 6, label: 'Q', min: 0.5, max: 3, step: 0.05 },
       { kind: 'knob', key: 'hmf_gain_db', cap: 'amber', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'HF', ctls: [
+    { title: 'HF', controls: [
       { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 9, label: 'Hz', min: 3000, max: 16000, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },

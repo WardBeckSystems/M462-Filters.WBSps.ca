@@ -6,7 +6,7 @@
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
-import { inY, inRow, pluginKnob, pluginPush, pluginText, pluginWire, DROP, pluginElbow, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
+import { inRowHeight, inRow, pluginKnob, pluginPush, pluginText, pluginWire, DROP, pluginElbow, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
 
 /** The distance in plugin units from the MID frequency down to its Q knob. Why: the Q is under its frequency, with a wire to it. */
 const QUALITY_UNDER = 52;
@@ -39,7 +39,7 @@ const M462A_PANEL: Panel = {
     // OPAMP SAT is to the left of the HF gain, below the HF key. The LF gain, on its line, uses the old place at the bottom.
     pluginKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 50, HIGH_DOWN + 14, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
     pluginText(V176, 50, HIGH_DOWN + 64, 'OPAMP SAT', 8.5),
-    ...inRow(+(176 * V176.k).toFixed(2), inY({ top: 172, bottom: 35 }), 'eq_in', 'EQ IN'),
+    ...inRow(+(176 * V176.k).toFixed(2), inRowHeight({ top: 172, bottom: 35 }), 'eq_in', 'EQ IN'),
   ],
 };
 
@@ -47,17 +47,17 @@ const M462A_PANEL: Panel = {
 export const M462A: InsertFace = {
   id: 'M462A', label: 'Equalizer', inKey: 'eq_in', panel: M462A_PANEL,
   groups: [
-    { title: 'LF', ctls: [
+    { title: 'LF', controls: [
       { kind: 'key', key: 'lf_150', label: '150', title: 'LF at 150 Hz (out: 50 Hz)' },
       { kind: 'key', key: 'lf_shelf', label: 'SHELF' },
       { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'MID', ctls: [
+    { title: 'MID', controls: [
       { kind: 'knob', key: 'mid_hz', cap: 'yellow', ticks: 9, label: 'Hz', min: 200, max: 7000, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'mid_q', ticks: 6, label: 'Q', min: 0.6, max: 2.5, step: 0.05 },
       { kind: 'knob', key: 'mid_gain_db', cap: 'yellow', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'HF', ctls: [
+    { title: 'HF', controls: [
       { kind: 'key', key: 'hf_10k', label: '10k', title: 'HF at 10 kHz' },
       { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
       { kind: 'knob', key: 'drive_pct', cap: 'white', ticks: 6, label: 'DRIVE', min: 0, max: 100, step: 1, unit: '%' },

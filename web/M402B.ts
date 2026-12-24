@@ -16,7 +16,7 @@
  */
 
 import type { InsertFace, Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
-import { inY, pluginAt, pluginText, gains, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
+import { inRowHeight, pluginAt, pluginText, gains, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
 
 const SHELF_LEGENDS = ['10', '8', '6', '4', '2', '0', '3', '6', '9', '12', '15'];
 const PRESENCE = ['10', '8', '6', '4', '2', '0', '2', '4', '6', '8', '10'];
@@ -45,7 +45,7 @@ const GAIN_ARC: [number, number] = [-30, -330], FREQUENCY_ARC: [number, number] 
 const signs = (legendCount: number): [number, string][] => [[(legendCount - 1) / 2 - 0.36, '+'], [(legendCount - 1) / 2 + 0.36, '−']];
 /** Makes a gain knob: the small knob on a ring (`onRing`) or the HF knob alone. Why: three bands use it. */
 const gainSwitch = (key: string, legends: string[], at: [number, number], more: Partial<PanelKnob>): PanelKnob => {
-  const gainKnob = stepSwitch(key, 'dB', legends, at, more.onRing ? +(0.523 * RING).toFixed(2) : +(RING * 56 / 68).toFixed(2), GAIN_ARC, { scaleR: GAIN_LEGEND_RADIUS, ...more });
+  const gainKnob = stepSwitch(key, 'dB', legends, at, more.onRing ? +(0.523 * RING).toFixed(2) : +(RING * 56 / 68).toFixed(2), GAIN_ARC, { scaleRadius: GAIN_LEGEND_RADIUS, ...more });
   return { ...gainKnob, scale: [...gainKnob.scale, ...signs(legends.length)] };
 };
 /** Makes one band: its name, its frequency ring (`frequency`, or null for the high band) and its gain knob. Why: HF, PRESENCE and LF have the same layout. */
@@ -53,12 +53,12 @@ const band = (name: string, frequency: [string, string, string[]] | null, gainSe
   const at = pluginAt(V176, 88, down);
   return [
     { kind: 'text', at: [at[0], +(at[1] + FREQUENCY_LEGEND_RADIUS + 0.6).toFixed(2)], s: name, size: 2.8 },
-    ...(frequency ? [stepSwitch(frequency[0], frequency[1], frequency[2], at, RING, FREQUENCY_ARC, { wing: true, ticks: 0, scaleR: FREQUENCY_LEGEND_RADIUS, small: true })] : []),
+    ...(frequency ? [stepSwitch(frequency[0], frequency[1], frequency[2], at, RING, FREQUENCY_ARC, { wing: true, ticks: 0, scaleRadius: FREQUENCY_LEGEND_RADIUS, small: true })] : []),
     gainSwitch(gainSetting[0], gainSetting[1], at, { onRing: !!frequency }),
   ];
 };
 /** The LF CUT row, where the other filters have their IN row: "LF" letter over letter, the white key, a wire, the lamp. Why: the rows line up across the rack. */
-const cutHeight = inY(WINDOW), cutKey = 11.5, cutLamp = +(WIDTH * 0.597).toFixed(2);
+const cutHeight = inRowHeight(WINDOW), cutKey = 11.5, cutLamp = +(WIDTH * 0.597).toFixed(2);
 const M402B_PANEL: Panel = {
   w: WIDTH, ...WINDOW,
   items: [
@@ -76,12 +76,12 @@ const M402B_PANEL: Panel = {
 export const M402B: InsertFace = {
   id: 'M402B', label: 'Effects EQ', panel: M402B_PANEL,
   groups: [
-    { title: 'HF', ctls: [{ kind: 'steps', key: 'hf', label: 'dB', legends: SHELF_LEGENDS }] },
-    { title: 'PRES', ctls: [
+    { title: 'HF', controls: [{ kind: 'steps', key: 'hf', label: 'dB', legends: SHELF_LEGENDS }] },
+    { title: 'PRES', controls: [
       { kind: 'steps', key: 'pres_f', label: 'kHz', legends: PRESENCE_FREQUENCY },
       { kind: 'steps', key: 'pres', label: 'dB', legends: PRESENCE },
     ] },
-    { title: 'LF', ctls: [
+    { title: 'LF', controls: [
       { kind: 'steps', key: 'lf_f', label: 'Hz', legends: LOW_FREQUENCY },
       { kind: 'steps', key: 'lf', label: 'dB', legends: SHELF_LEGENDS },
       { kind: 'key', key: 'lf_cut', label: 'CUT', title: 'LF CUT' },

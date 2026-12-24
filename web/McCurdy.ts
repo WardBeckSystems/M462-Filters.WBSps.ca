@@ -101,17 +101,17 @@ const equaliser155Panel = (model: string): Panel => ({
 
 /** The control list of an EQ155 face (for the deep view and the faces without a panel). */
 const EQ155_GROUPS: InsertFace['groups'] = [
-  { title: 'HF / LF', ctls: [
+  { title: 'HF / LF', controls: [
     { kind: 'steps', key: 'high_step', label: 'HF', legends: SHELF_LEGENDS },
     { kind: 'steps', key: 'low_step', label: 'LF', legends: SHELF_LEGENDS },
   ] },
-  { title: 'PRESENCE', ctls: [
+  { title: 'PRESENCE', controls: [
     { kind: 'knob', key: 'presence_frequency', label: 'f', min: 700, max: 5000, log: true, unit: 'Hz' },
     { kind: 'knob', key: 'presence_quality', label: 'Q', min: 0, max: 1, step: 0.01 },
     { kind: 'knob', key: 'presence_level', label: 'LEVEL', min: 0, max: 10, step: 0.1, unit: 'dB' },
     { kind: 'key', key: 'presence_boost', label: '+', title: 'LEVEL + (boost) / − (cut)' },
   ] },
-  { title: 'SWITCHES', ctls: [
+  { title: 'SWITCHES', controls: [
     { kind: 'key', key: 'hum_reject', label: '60 Hz', title: '60 Hz REJ' },
     { kind: 'key', key: 'insert', label: 'IN', title: 'IN / OUT' },
   ] },
@@ -156,7 +156,7 @@ const EQ150_PANEL: Panel = {
 export const M462S: InsertFace = {
   id: 'M462S', label: 'McCURDY FILTER EQ150', panel: EQ150_PANEL, html: faceHtml('EQ150'), homage: 'EQ150',
   groups: [
-    { title: 'EQ150', ctls: [
+    { title: 'EQ150', controls: [
       { kind: 'steps', key: 'high_step', label: 'HF', legends: SHELF_LEGENDS },
       { kind: 'steps', key: 'presence_step', label: 'PRES', legends: PRESENCE_LEGENDS },
       { kind: 'key', key: 'presence_high', label: '6K', title: 'PRES 3K Hz / 6K Hz' },
@@ -198,7 +198,7 @@ const THREE_BAND_PANEL: Panel = {
 export const M462T: InsertFace = {
   id: 'M462T', label: 'McCURDY FILTER EQ8991', panel: THREE_BAND_PANEL, html: faceHtml('EQ8991'), homage: 'EQ8991',
   groups: [
-    { title: 'EQ8991', ctls: [
+    { title: 'EQ8991', controls: [
       { kind: 'steps', key: 'high_step', label: 'HF', legends: THREE_BAND_LEGENDS },
       { kind: 'steps', key: 'middle_step', label: 'MID', legends: THREE_BAND_LEGENDS },
       { kind: 'key', key: 'middle_low', label: '3K', title: 'MID 6 KHz / 3 KHz' },

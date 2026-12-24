@@ -61,17 +61,17 @@ const M462_PANEL: Panel = {
 export const M462: InsertFace = {
   id: 'M462', label: 'Equalizer', inKey: 'eq_in', panel: M462_PANEL,
   groups: [
-    { title: 'LF', ctls: [
+    { title: 'LF', controls: [
       { kind: 'key', key: 'lf_bell', label: 'BELL' },
       { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 6, label: 'Hz', min: 25, max: 400, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'MF', ctls: [
+    { title: 'MF', controls: [
       { kind: 'key', key: 'mf_q_high', label: 'HI Q' },
       { kind: 'knob', key: 'mf_hz', cap: 'yellow', ticks: 8, label: 'Hz', min: 400, max: 5400, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'mf_gain_db', cap: 'yellow', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
     ] },
-    { title: 'HF', ctls: [
+    { title: 'HF', controls: [
       { kind: 'key', key: 'hf_bell', label: 'BELL' },
       { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 8, label: 'Hz', min: 1600, max: 24000, log: true, unit: 'Hz' },
       { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
