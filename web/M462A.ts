@@ -8,9 +8,6 @@
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 import { inRowHeight, inRow, pluginKnob, pluginPush, pluginText, pluginWire, DROP, pluginElbow, GAIN14, decibelRange, frequencyRange, HIGH_FREQUENCY_AT, LOW_FREQUENCY_AT, downAt, V176 } from './kit';
 
-/** The distance in plugin units from the MID frequency down to its Q knob. Why: the Q is under its frequency, with a wire to it. */
-const QUALITY_UNDER = 52;
-
 /** The window of the M462A panel (editor.rs, 176 × 770 units from the photo): HF red, MID yellow, LF green, OPAMP SAT, `EQ` IN at the bottom. Why: the gains line up with HIGH_FREQUENCY_AT and LOW_FREQUENCY_AT. */
 const WINDOW = { top: 172, bottom: 35 };
 const HIGH_DOWN = downAt(V176, WINDOW, HIGH_FREQUENCY_AT), LOW_DOWN = downAt(V176, WINDOW, LOW_FREQUENCY_AT), MIDDLE_DOWN = (HIGH_DOWN + LOW_DOWN) / 2;
@@ -23,12 +20,13 @@ const M462A_PANEL: Panel = {
     pluginKnob(V176, decibelRange('hf_gain_db', 14), 126, HIGH_DOWN, false, 'red', GAIN14, 11),
     pluginPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 50, HIGH_DOWN - DROP, false, 'white'),
     pluginText(V176, 50, HIGH_DOWN - DROP - 21, 'SHELF', 8.5), pluginText(V176, 50, HIGH_DOWN - DROP + 21, '10k / 3k', 8),
+    // Q is level with the MID gain (user, 2026-12-23: "the q should be the same vertical as the mid level").
     ...pluginElbow(V176, [50, MIDDLE_DOWN - DROP], [126, MIDDLE_DOWN], 'MID'),
-    pluginWire(V176, [50, MIDDLE_DOWN - DROP], [50, MIDDLE_DOWN - DROP + QUALITY_UNDER]),
+    pluginWire(V176, [50, MIDDLE_DOWN - DROP], [50, MIDDLE_DOWN]),
     pluginKnob(V176, frequencyRange('mid_hz', 200, 7000), 50, MIDDLE_DOWN - DROP, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
     pluginKnob(V176, decibelRange('mid_gain_db', 14), 126, MIDDLE_DOWN, false, 'yellow', GAIN14, 11),
-    pluginKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, MIDDLE_DOWN - DROP + QUALITY_UNDER, false, 'black', [[0, '.6'], [1, '2.5']], 6),
-    pluginText(V176, 50, MIDDLE_DOWN - DROP + QUALITY_UNDER + 32, 'Q', 10),
+    pluginKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, MIDDLE_DOWN, false, 'black', [[0, '.6'], [1, '2.5']], 6),
+    pluginText(V176, 50, MIDDLE_DOWN + 32, 'Q', 10),
     ...pluginElbow(V176, [50, LOW_DOWN - DROP], [126, LOW_DOWN], 'LF'),
     pluginWire(V176, [50, LOW_DOWN - DROP], [50, LOW_DOWN - DROP + 62]),
     pluginKnob(V176, decibelRange('lf_gain_db', 14), 126, LOW_DOWN, false, 'green', GAIN14, 11),
