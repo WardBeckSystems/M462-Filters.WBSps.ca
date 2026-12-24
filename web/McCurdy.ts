@@ -6,8 +6,9 @@
  *   M462N  McCURDY FILTER EQ155A: the EQ155 on its navy panel (caps HF yellow, LF black, f and Q blue, LEVEL green)
  *   M462D  McCURDY FILTER EQ155D: the same EQ155 on its woodgrain panel (one DSP (Digital Signal Processing), two faces)
  *   M462S  McCURDY FILTER EQ150: the silver EQ150, blue silk-screen: HF, PRES / MLF, LF, `3K Hz` / `6K Hz`, IN / OUT
- *   M462T  McCURDY FILTER THREE-BAND: the navy three-band filter: HF, the mid band, LF ±10 with OFF at the centre, the
- *          `6 KHz` / `3 KHz` key and the OUT / IN key
+ *   M462T  McCURDY FILTER EQ8991: the navy three-band equaliser: HF, the mid band, LF ±10 with OFF at the centre, the
+ *          `6 KHz` / `3 KHz` key and the OUT / IN key. The model is from McCurdy's console brochure (page 20: EQ8791 and
+ *          EQ8991, switches of ±10 decibels in steps of 2, the two differing only in front panel dimensions; the EQ8991 is pictured)
  *
  * The DSP is Ward-Beck-Plugin-Core inserts/src/mccurdy.rs (the EQ155's steps solved to its data sheet). The settings
  * are switch positions (HF, LF: 0 … 10, 5 flat) and knob values; the knobs are the McCurdy knobs
@@ -25,7 +26,7 @@ const WIDTH = 53.54, TOP = 178, BOTTOM = 30;
 
 /** The legends of the EQ155's and EQ150's HF and LF switches, position 0 … 10. */
 const SHELF_LEGENDS = ['15', '12', '9', '6', '3', '0', '2', '4', '6', '8', '10'];
-/** The legends of the three-band filter's switches: OFF at the centre. */
+/** The legends of the EQ8991's switches: OFF at the centre. */
 const THREE_BAND_LEGENDS = ['10', '8', '6', '4', '2', 'OFF', '2', '4', '6', '8', '10'];
 /** The legends of the EQ150's PRES knob: PRES 8 … 2, 0, MLF 2 … 8. */
 const PRESENCE_LEGENDS = ['8', '6', '4', '2', '0', '2', '4', '6', '8'];
@@ -188,16 +189,16 @@ const THREE_BAND_PANEL: Panel = {
     { kind: 'push', key: 'insert', label: 'OUT / IN (latched)', at: [18, 63], d: 6.5, colour: 'red' },
     text('□ OUT', [34, 66], 2.6), text('■ IN', [34, 60], 2.6),
     badge([27, 40], 14),
-    // the model is not in the photo: the slot carries the homage, unprinted (css/components/insert-rack.css)
+    // the EQ8991's front prints no model: the slot stays unprinted (css/components/insert-rack.css)
     modelSlot([27, 33]),
   ],
 };
 
-/** The McCurdy three-band filter (navy; its model number is not in the photo). */
+/** The McCurdy EQ8991 three-band (navy). */
 export const M462T: InsertFace = {
-  id: 'M462T', label: 'McCURDY FILTER THREE-BAND', panel: THREE_BAND_PANEL, html: faceHtml('THREE-BAND'),
+  id: 'M462T', label: 'McCURDY FILTER EQ8991', panel: THREE_BAND_PANEL, html: faceHtml('EQ8991'), homage: 'EQ8991',
   groups: [
-    { title: 'THREE-BAND', ctls: [
+    { title: 'EQ8991', ctls: [
       { kind: 'steps', key: 'high_step', label: 'HF', legends: THREE_BAND_LEGENDS },
       { kind: 'steps', key: 'middle_step', label: 'MID', legends: THREE_BAND_LEGENDS },
       { kind: 'key', key: 'middle_low', label: '3K', title: 'MID 6 KHz / 3 KHz' },

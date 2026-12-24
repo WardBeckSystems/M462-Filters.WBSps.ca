@@ -1,7 +1,7 @@
 # Test: FILTERS bucket
 
 The M464, M404, M462, M462A, M462B, M402B and M466S as inserts on the inputs of the router, and the McCurdy filters
-(M462D EQ155D, M462N EQ155A, M462S EQ150, M462T three-band) in FILTERS rack 6.
+(M462D EQ155D, M462N EQ155A, M462S EQ150, M462T EQ8991) in FILTERS rack 6.
 
 ## Automated test
 

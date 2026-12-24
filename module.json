@@ -201,8 +201,8 @@
     },
     {
       "model": "M462T",
-      "name": "McCURDY FILTER THREE-BAND",
-      "does": "THE McCURDY THREE-BAND: HF, MID, LF ±10",
+      "name": "McCURDY FILTER EQ8991",
+      "does": "THE McCURDY EQ8991: HF, MID, LF ±10",
       "view": "filters",
       "archive": null,
       "from": null,

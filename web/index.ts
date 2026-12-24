@@ -18,8 +18,8 @@
  *   M462P  Parametric Equalizer (2026|59, rack 4, two wide; Parametric-EQ.WBSps.ca): 32 bands, bell / shelves / notch /
  *          flat-top, and their curve
  *
- *   M462D / M462N / M462S / M462T  the McCurdy filters (2026, rack 6; McCurdy.ts): EQ155D, EQ155A, EQ150 and the
- *          three-band filter, the McCurdy models on their faces
+ *   M462D / M462N / M462S / M462T  the McCurdy filters (2026, rack 6; McCurdy.ts): EQ155D, EQ155A, EQ150 and
+ *          EQ8991, the McCurdy models on their faces
  *
  * Why: the user asked for filters and equalisers on the inputs of the router (PROCESSING → FILTERS).
  *
