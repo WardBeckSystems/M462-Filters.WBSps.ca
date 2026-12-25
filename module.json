@@ -141,6 +141,7 @@
     },
     {
       "model": "M462D",
+      "homage": "EQ155D",
       "name": "McCURDY FILTER EQ155D",
       "does": "THE McCURDY EQ155, WOODGRAIN: HF, LF, PRESENCE, 60 HZ REJ",
       "view": "filters",
@@ -161,6 +162,7 @@
     },
     {
       "model": "M462N",
+      "homage": "EQ155A",
       "name": "McCURDY FILTER EQ155A",
       "does": "THE McCURDY EQ155, NAVY: HF, LF, PRESENCE, 60 HZ REJ",
       "view": "filters",
@@ -181,6 +183,7 @@
     },
     {
       "model": "M462S",
+      "homage": "EQ150",
       "name": "McCURDY FILTER EQ150",
       "does": "THE McCURDY EQ150: HF, PRES OR MLF, LF",
       "view": "filters",
@@ -201,6 +204,7 @@
     },
     {
       "model": "M462T",
+      "homage": "EQ8991",
       "name": "McCURDY FILTER EQ8991",
       "does": "THE McCURDY EQ8991: HF, MID, LF ±10",
       "view": "filters",
