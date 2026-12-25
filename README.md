@@ -10,6 +10,10 @@
 | **M462B Parametric EQ** | FOUR SWEPT BANDS: HF, HMF, LMF AND LF | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M462B](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module) | [wbs-m462b](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
 | **M402B Effects Equalizer** | HF, PRES AND LF, WITH LF CUT | [#filters-3](https://xtm.wbsps.ca/#filters-3) | [M402B](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer) | [wbs-m402b](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) |
 | **M401 Noise Suppressor** | SPECTRAL NOISE REDUCTION AND HUM FILTER | [#filters](https://xtm.wbsps.ca/#filters) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs) |
+| **M462D McCURDY FILTER EQ155D** | THE McCURDY EQ155, WOODGRAIN: HF, LF, PRESENCE, 60 HZ REJ | [#filters](https://xtm.wbsps.ca/#filters) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/mccurdy.rs) |
+| **M462N McCURDY FILTER EQ155A** | THE McCURDY EQ155, NAVY: HF, LF, PRESENCE, 60 HZ REJ | [#filters](https://xtm.wbsps.ca/#filters) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/mccurdy.rs) |
+| **M462S McCURDY FILTER EQ150** | THE McCURDY EQ150: HF, PRES OR MLF, LF | [#filters](https://xtm.wbsps.ca/#filters) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/mccurdy.rs) |
+| **M462T McCURDY FILTER EQ8991** | THE McCURDY EQ8991: HF, MID, LF ±10 | [#filters](https://xtm.wbsps.ca/#filters) | new module | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/mccurdy.rs) |
 <!-- /made:top -->
 
 The FILTERS bucket of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
@@ -29,6 +33,10 @@ inserts on the inputs of the router.
 | **M462B** | Parametric EQ (1974\|7) | LF, LMF and HMF with Q, HF |
 | **M402B** | Effects Equalizer (1970\|3) | HF, PRES on five frequencies, LF on four or OFF, LF CUT |
 | **M466S** | Noise Reduction (face: M401 NOISE SUPPRESSOR) | REDUCTION, THLD, NR, RLS, LEARN, ADAPT, SMOOTH, HUM 50 / 60, a square VU |
+| **M462D** | McCurdy Filter EQ155D (woodgrain) | HF, LF, presence with f, Q and LEVEL, 60 Hz Rej |
+| **M462N** | McCurdy Filter EQ155A (navy) | The same equaliser as the M462D, a different face |
+| **M462S** | McCurdy Filter EQ150 | HF, PRES or MLF, LF, 3 kHz / 6 kHz |
+| **M462T** | McCurdy Filter EQ8991 | HF, MID, LF ±10 dB |
 
 ## Front
 
@@ -129,6 +137,46 @@ Open the XTM at [#filters](https://xtm.wbsps.ca/#filters), [#filters-2](https://
 5. PUSH LEARN again to use what it learned.
 6. TURN REDUCTION to take away more noise.
 7. WATCH 6 and 12 light: the noise drops.
+
+**M462D McCURDY FILTER EQ155D**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET IN / OUT up to IN.
+5. TURN HF or LF: 3 dB a click.
+6. TURN f, Q and LEVEL for the presence.
+7. LISTEN to the .Equalized flow at an M470W.
+
+**M462N McCURDY FILTER EQ155A**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET IN / OUT up to IN.
+5. TURN the yellow HF knob a click.
+6. SET + / − down to cut the presence.
+7. LISTEN to the .Equalized flow at an M470W.
+
+**M462S McCURDY FILTER EQ150**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. SET OUT / IN across to IN.
+5. TURN PRES left for presence, right for MLF.
+6. SET 3K Hz / 6K Hz for the presence.
+7. LISTEN to the .Equalized flow at an M470W.
+
+**M462T McCURDY FILTER EQ8991**
+
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH the red key to IN.
+5. TURN a knob off OFF: cut or boost.
+6. PUSH the green key: mid at 3 KHz.
+7. LISTEN to the .Equalized flow at an M470W.
 <!-- /made:use -->
 
 The guide of each module is in [module.json](module.json). The output of one module can be the source of the next one:
@@ -564,7 +612,7 @@ Insert id: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S`, in the
 ### Face
 
 <details>
-<summary>31 exports</summary>
+<summary>36 exports</summary>
 
 | Export | File | What it is |
 |---|---|---|
@@ -575,30 +623,35 @@ Insert id: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S`, in the
 | `const M462B` | [web/M462B.ts](web/M462B.ts) | The M462B face. |
 | `const M464` | [web/M464.ts](web/M464.ts) | The M464 face. |
 | `const M466S` | [web/M466S.ts](web/M466S.ts) | The M466S face. |
+| `const M462N` | [web/McCurdy.ts](web/McCurdy.ts) | The McCurdy EQ155A (navy). |
+| `const M462D` | [web/McCurdy.ts](web/McCurdy.ts) | The McCurdy EQ155D (woodgrain). |
+| `const M462S` | [web/McCurdy.ts](web/McCurdy.ts) | The McCurdy EQ150 (silver, blue silk-screen). |
+| `const M462T` | [web/McCurdy.ts](web/McCurdy.ts) | The McCurdy EQ8991 three-band (navy). |
+| `const MCCURDY_FACES` | [web/McCurdy.ts](web/McCurdy.ts) | The McCurdy filters' bucket, ten modules wide: three EQ155D, three EQ155A, two EQ150, two three-band filters. |
 | `const FILTER_FACES` | [web/index.ts](web/index.ts) | All the faces of the FILTERS bucket, in bucket order. |
 | `class FiltersView` | [web/index.ts](web/index.ts) | The FILTERS view. |
-| `const hzs` | [web/kit.ts](web/kit.ts) | Gives the legends of a list of frequencies in Hz (1000 → "1k"); position `off` reads "OFF". |
+| `const frequencyLegends` | [web/kit.ts](web/kit.ts) | Gives the legends of a list of frequencies in hertz (1000 → "1k"); position `off` reads "OFF". |
 | `const cut` | [web/kit.ts](web/kit.ts) | Makes an eleven-position cut switch, drawn as its knob. |
 | `const IN_AT` | [web/kit.ts](web/kit.ts) | The height of the IN row as a fraction of the panel, from the top. |
-| `const inRowHeight` | [web/kit.ts](web/kit.ts) | Gives the height in mm of the IN row on panel `p`. |
-| `const eq` | [web/kit.ts](web/kit.ts) | Writes "EQ" letter over letter, to the left of the key at `keyX`. |
-| `const keyName` | [web/kit.ts](web/kit.ts) | Writes the short name `s` of a module letter over letter beside its on key at `at` (left of it, or `right`), the gap `gap` mm from the key's centre: EQ on the … |
-| `const inRow` | [web/kit.ts](web/kit.ts) | Makes the IN row of a panel `w` mm wide: "EQ", the key, a wire, and the lamp. |
+| `const inRowHeight` | [web/kit.ts](web/kit.ts) | Gives the height in millimetres of the IN row on panel `panel`. |
+| `const equaliserKeyName` | [web/kit.ts](web/kit.ts) | Writes `EQ` letter over letter, to the left of the key at `keyAcross`. |
+| `const keyName` | [web/kit.ts](web/kit.ts) | Writes the short name `name` of a module letter over letter beside its on key at `at` (left of it, or `right`), the gap `gap` millimetres from the key's … |
+| `const inRow` | [web/kit.ts](web/kit.ts) | Makes the IN row of a panel `panelWidth` millimetres wide: `EQ`, the key, a wire, and the lamp. |
 | `const V462` | [web/kit.ts](web/kit.ts) | The scales of the M462 (702 units) and of the M462A / M462B (770 units). |
-| `const vAt` | [web/kit.ts](web/kit.ts) | Changes plugin units (`across`, `down`) to panel mm (x across, y up). |
-| `const along` | [web/kit.ts](web/kit.ts) | Gives the value at place `t` (0 … 1) along the travel of a knob. |
-| `const vKnob` | [web/kit.ts](web/kit.ts) | Makes a knob at plugin units, large or small, with its scale at places along the travel. |
-| `const vPush` | [web/kit.ts](web/kit.ts) | Makes a push key at plugin units. |
-| `const vText` | [web/kit.ts](web/kit.ts) | Makes a text at plugin units, with its size in plugin units. |
-| `const vWire` | [web/kit.ts](web/kit.ts) | Makes a wire between two points in plugin units. |
+| `const pluginAt` | [web/kit.ts](web/kit.ts) | Changes plugin units (`across`, `down`) to panel millimetres (across, then up). |
+| `const along` | [web/kit.ts](web/kit.ts) | Gives the value at place `place` (0 … 1) along the travel of a knob. |
+| `const pluginKnob` | [web/kit.ts](web/kit.ts) | Makes a knob at plugin units, large or small, with its scale at places along the travel. |
+| `const pluginPush` | [web/kit.ts](web/kit.ts) | Makes a push key at plugin units. |
+| `const pluginText` | [web/kit.ts](web/kit.ts) | Makes a text at plugin units, with its size in plugin units. |
+| `const pluginWire` | [web/kit.ts](web/kit.ts) | Makes a wire between two points in plugin units. |
 | `const DROP` | [web/kit.ts](web/kit.ts) | The drop of an elbow, in plugin units: from the frequency control (50) to the gain knob (126). |
-| `const vElbow` | [web/kit.ts](web/kit.ts) | Makes the wire from a frequency control to its gain knob: across, then 90° down to the name of the band, which stands at the 0 of the gain knob, in place of the figure. |
-| `const gains` | [web/kit.ts](web/kit.ts) | Gives `n` gain positions, `pitch` apart, from `first`. |
-| `const GAIN14` | [web/kit.ts](web/kit.ts) | The scale legends of a ±14 dB gain knob. |
-| `const dB` | [web/kit.ts](web/kit.ts) | Gives a gain range of ±`max` dB in 0.5 dB steps. |
-| `const Hz` | [web/kit.ts](web/kit.ts) | Gives a log frequency range in Hz. |
-| `const HF_AT` | [web/kit.ts](web/kit.ts) | The heights of the HF and LF gains, as fractions of the panel from the top. |
-| `const downAt` | [web/kit.ts](web/kit.ts) | Changes a fraction `f` of the way down panel `p` to plugin down units. |
+| `const pluginElbow` | [web/kit.ts](web/kit.ts) | Makes the wire from a frequency control to its gain knob: across, then 90° down to the name of the band, which stands at the 0 of the gain knob, in place of the figure. |
+| `const gains` | [web/kit.ts](web/kit.ts) | Gives `gainCount` gain positions, `pitch` apart, from `first`. |
+| `const GAIN14` | [web/kit.ts](web/kit.ts) | The scale legends of a ±14 decibels gain knob. |
+| `const decibelRange` | [web/kit.ts](web/kit.ts) | Gives a gain range of ±`most` decibels in 0.5 decibels steps. |
+| `const frequencyRange` | [web/kit.ts](web/kit.ts) | Gives a log frequency range in hertz. |
+| `const HIGH_FREQUENCY_AT` | [web/kit.ts](web/kit.ts) | The heights of the high and low frequency gains, as fractions of the panel from the top. |
+| `const downAt` | [web/kit.ts](web/kit.ts) | Changes a fraction `fraction` of the way down panel `panel` to plugin down units. |
 
 </details>
 
@@ -620,17 +673,17 @@ The example [docs/example.rs](docs/example.rs):
 ```rust
 use wbs_m462::dsp::{Settings, M462};
 
-fn rms(x: &[f32]) -> f32 {
-    (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt()
+fn root_mean_square(samples: &[f32]) -> f32 {
+    (samples.iter().map(|sample| sample * sample).sum::<f32>() / samples.len() as f32).sqrt()
 }
 
 fn main() {
-    let mut eq = M462::new(48_000.0);
-    eq.set(Settings { hf_bell: true, hf_hz: 8_000.0, hf_gain_db: 6.0, ..Settings::default() });
-    let mut tone: Vec<f32> = (0..48_000).map(|i| 0.1 * (i as f32 * std::f32::consts::PI / 3.0).sin()).collect(); // 8 kHz
-    let before = rms(&tone);
-    eq.process(&mut [&mut tone]);
-    println!("{:+.1} dB", 20.0 * (rms(&tone) / before).log10()); // +6.0 dB
+    let mut equaliser = M462::new(48_000.0);
+    equaliser.set(Settings { hf_bell: true, hf_hz: 8_000.0, hf_gain_db: 6.0, ..Settings::default() });
+    let mut tone: Vec<f32> = (0..48_000).map(|sample_index| 0.1 * (sample_index as f32 * std::f32::consts::PI / 3.0).sin()).collect(); // 8 kilohertz
+    let before = root_mean_square(&tone);
+    equaliser.process(&mut [&mut tone]);
+    println!("{:+.1} dB", 20.0 * (root_mean_square(&tone) / before).log10()); // +6.0 decibels
 }
 ```
 
@@ -646,7 +699,7 @@ npm install && npx vite
 ## Reuse it
 
 <!-- made:reuse -->
-- **As a crate**: the DSP is [`wbs-m464`](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin/src), [`wbs-m462`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m404`](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin/src), [`wbs-m462a`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m462b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m402b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) and [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs), in repos of their own.
+- **As a crate**: the DSP is [`wbs-m464`](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin/src), [`wbs-m462`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m404`](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin/src), [`wbs-m462a`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m462b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m402b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) and [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/mccurdy.rs), in repos of their own.
 - **As an insert**: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S` are ids of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
 - **As a plugin**: `M466S` is in the bundle `wbs-modules` (VST3, CLAP): `cargo xtask bundle wbs-modules --release` in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core).
 - **As a plugin** (VST3, CLAP, standalone): [MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/releases/latest), [MODULES.FILTERS.M462-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/releases/latest), [MODULES.FILTERS.M404-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/releases/latest), [MODULES.FILTERS.M462A-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/releases/latest), [MODULES.FILTERS.M462B-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/releases/latest), [MODULES.FILTERS.M402B-Effects-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/releases/latest).
@@ -691,6 +744,9 @@ node tools/module-test.mjs Filters.WBSps.ca
 | 1 | Four pairs M464 + M462, then two M466S |
 | 2 | Four pairs M404 + M462A, then two M462B |
 | 3 | Four pairs M404 + M402B, then two M466S |
+| 6 | Three M462D, three M462N, two M462S, two M462T |
+
+Buckets 4 and 5 hold modules of other repositories. The XTM file `src/views/filters-view.ts` puts all buckets together.
 
 ## The faces
 
@@ -704,7 +760,7 @@ node tools/module-test.mjs Filters.WBSps.ca
 
 | File | Job |
 |---|---|
-| `web/index.ts` | The three buckets (`FILTER_FACES`) and `FiltersView` |
+| `web/index.ts` | Buckets 1 to 3 (`FILTER_FACES`) |
 | `web/kit.ts` | The panel parts that the faces share: cut switches, the IN row, plugin units to mm, elbows, gain ranges |
 | `web/M464.ts` | The M464 face |
 | `web/M404.ts` | The M404 face |
@@ -713,11 +769,23 @@ node tools/module-test.mjs Filters.WBSps.ca
 | `web/M462B.ts` | The M462B face |
 | `web/M402B.ts` | The M402B face |
 | `web/M466S.ts` | The M466S face (M401 on the panel) |
+| `web/McCurdy.ts` | The four McCurdy faces and `MCCURDY_FACES` (bucket 6) |
 | `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` checks |
 
 The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
 settings. The M466S gets `across` from the shell (`src/modules/insert-kit.ts`). Other racks get the M462, M462A,
 M462B and `inRowHeight` from the shell (`src/modules/insert-faces.ts`, `src/modules/insert-kit.ts`).
+
+## MIDI (Musical Instrument Digital Interface) 2.0
+
+See [midi/README.md](midi/README.md) and `midi/profile.json`. The profile is a draft and a generator writes it. This profile lists the parameters of all inserts (`racks`), not only the filters.
+
+## Install and deploy
+
+This repository holds only faces. They ship with the XTM. The owner of the site deploys it with `python3 deploy.py` in the XTM.
+
+The DSP runs in the Audio Tap (see "Reuse it"). The installers of the Tap include it. A change of a DSP crate goes into
+the Tap only when the Tap builds with the new version of that crate.
 
 ## Licence
 
