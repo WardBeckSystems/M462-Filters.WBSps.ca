@@ -17,7 +17,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 | Check | What it checks |
 |---|---|
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
-| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. Buckets 2, 3 and 6 are opened too, and each of their modules shows (6: the M462D, M462N, M462S and M462T). No part is outside its module. No script error. |
+| The XTM, headless, on FILTERS → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. Buckets 2, 3 and 6 are opened too, and each of their modules shows (6: the M462D, M462N, M462S and M462T). No part is outside its module. No script error. |
 | `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
 Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
@@ -27,7 +27,7 @@ the scratch folder.
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open PROCESSING → FILTERS. On the RECEIVER of a module, pick an input of the router. Make sure that the IN bars
+1. Open FILTERS → FILTERS. On the RECEIVER of a module, pick an input of the router. Make sure that the IN bars
    move, and that the module transmits `<source>.Filtered` or `<source>.Equalized`.
 2. On the M464, turn HF CUT and LF CUT through their eleven positions. Make sure that the lamp of each key comes on
    and that the OUT bars change.

@@ -21,7 +21,7 @@
  *   M462D / M462N / M462S / M462T  the McCurdy filters (2026, rack 6; McCurdy.ts): EQ155D, EQ155A, EQ150 and
  *          EQ8991, the McCurdy models on their faces
  *
- * Why: the user asked for filters and equalisers on the inputs of the router (PROCESSING → FILTERS).
+ * Why: the user asked for filters and equalisers on the inputs of the router (FILTERS → FILTERS).
  *
  * Used by: src/app.ts (FiltersView), src/views/data-stream-view.ts (FILTER_FACES).
  */

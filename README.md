@@ -19,7 +19,7 @@
 The FILTERS bucket of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
 inserts on the inputs of the router.
 
-- The XTM shows it under **PROCESSING → FILTERS**.
+- The XTM shows it under **FILTERS → FILTERS**.
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
   (`apps/inserts/src/racks.rs`, `/api/racks`).
 - Use a cut filter first and an equaliser after it: the signal goes through the bucket from left to right.
