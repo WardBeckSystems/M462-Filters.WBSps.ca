@@ -171,8 +171,14 @@ export const M462S: InsertFace = {
  * left, the boosts up the right (arc −30° … −330°, as the M402B's gain).
  */
 const THREE_BAND_ARC: [number, number] = [-30, -330];
+/**
+ * The three-band values that no McCurdy document gives: the 1972 console catalog (page 20) prints the ±10 decibels in
+ * steps of 2 and the 3 / 6 kilohertz mid, but no shelf frequency and no Q (quality factor) for the mid. The DSP
+ * (Digital Signal Processing) uses these chosen ones, and the hover text says so.
+ */
+const THREE_BAND_CHOSEN: Record<string, string> = { HF: '15 kHz shelf', MID: 'Q 1', LF: '40 Hz shelf' };
 /** What a three-band position means. */
-const threeBandMeaning = (band: string) => (position: number) => (position === 5 ? `${band} OFF` : `${band} ${position < 5 ? 'CUT' : 'BOOST'} ${THREE_BAND_LEGENDS[position]} dB`);
+const threeBandMeaning = (band: string) => (position: number) => `${position === 5 ? `${band} OFF` : `${band} ${position < 5 ? 'CUT' : 'BOOST'} ${THREE_BAND_LEGENDS[position]} dB`} (${THREE_BAND_CHOSEN[band]}: chosen, not published)`;
 
 /** The three-band panel (the green-background photo, stood upright): HF, the mid band with its key, LF with OUT / IN. */
 const THREE_BAND_PANEL: Panel = {

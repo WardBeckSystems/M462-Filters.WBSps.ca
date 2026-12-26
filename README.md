@@ -183,6 +183,11 @@ The guide of each module is in [module.json](module.json). The output of one mod
 pick it at RECEIVER. An M404, M462, M462A, M462B or M402B with each gain at 0 and each cut at OFF is ready: turn one knob
 and listen.
 
+**M462T (McCurdy EQ8991): published and chosen values.** McCurdy's 1972 console catalog (page 20) gives boost or cut of
+10 dB in 2 dB steps, a 3 kHz or 6 kHz mid and equalizer in / out, and pictures the knobs with OFF at the bottom. No
+document found so far gives the shelf frequencies or the Q (quality factor) of the mid. These are **chosen**: the HF
+shelf read at 15 kHz and the LF shelf at 40 Hz (as the EQ155's boosts), and a mid Q of 1.
+
 ## Controls
 
 | Control | What it does |
