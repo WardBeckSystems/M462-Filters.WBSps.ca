@@ -56,19 +56,23 @@
         {
           "path": "racks/m402b/hf",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m402b/hf_db",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m402b/lf",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0,
           "unit": ""
         },
         {
@@ -79,19 +83,21 @@
           "path": "racks/m402b/lf_db",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m402b/lf_f",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m402b/lf_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m402b/on",
@@ -132,26 +138,30 @@
         {
           "path": "racks/m402b/pres",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m402b/pres_db",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m402b/pres_f",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m402b/pres_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m404/eq_on",
@@ -169,7 +179,7 @@
           "path": "racks/m404/hf_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m404/lf",
@@ -183,7 +193,7 @@
           "path": "racks/m404/lf_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m404/mode",
@@ -233,26 +243,32 @@
         {
           "path": "racks/m404f/beta",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 14.0,
+          "step": 0.1,
           "unit": ""
         },
         {
           "path": "racks/m404f/delay_ms",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "ms"
         },
         {
           "path": "racks/m404f/gain_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -24.0,
+          "max": 24.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m404f/hz",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 22000.0,
+          "step": 1.0,
+          "unit": "Hz"
         },
         {
           "path": "racks/m404f/insert",
@@ -262,7 +278,7 @@
           "path": "racks/m404f/latency_ms",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "ms"
         },
         {
           "path": "racks/m404f/on",
@@ -309,8 +325,19 @@
         {
           "path": "racks/m404f/taps",
           "kind": "number",
-          "step": 0.0,
+          "min": 15.0,
+          "max": 16383.0,
+          "step": 2.0,
           "unit": ""
+        },
+        {
+          "path": "racks/m404f/type",
+          "kind": "enum",
+          "options": [
+            "lp",
+            "hp",
+            "import"
+          ]
         },
         {
           "path": "racks/m462/eq_in",
@@ -636,7 +663,7 @@
           "path": "racks/m462d/high_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462d/high_step",
@@ -658,7 +685,7 @@
           "path": "racks/m462d/low_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462d/low_step",
@@ -742,7 +769,7 @@
           "path": "racks/m462n/high_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462n/high_step",
@@ -764,7 +791,7 @@
           "path": "racks/m462n/low_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462n/low_step",
@@ -847,14 +874,18 @@
         {
           "path": "racks/m462p/gain_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -18.0,
+          "max": 18.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m462p/hz",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 22000.0,
+          "step": 1.0,
+          "unit": "Hz"
         },
         {
           "path": "racks/m462p/insert",
@@ -899,20 +930,24 @@
         {
           "path": "racks/m462p/q",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.1,
+          "max": 30.0,
+          "step": 0.1,
           "unit": ""
         },
         {
           "path": "racks/m462p/sel",
           "kind": "number",
-          "step": 0.0,
+          "min": 1.0,
+          "max": 32.0,
+          "step": 1.0,
           "unit": ""
         },
         {
           "path": "racks/m462s/high_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462s/high_step",
@@ -930,7 +965,7 @@
           "path": "racks/m462s/low_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462s/low_step",
@@ -980,13 +1015,13 @@
           "path": "racks/m462s/presence_centre",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m462s/presence_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462s/presence_high",
@@ -1004,7 +1039,7 @@
           "path": "racks/m462t/high_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462t/high_step",
@@ -1022,7 +1057,7 @@
           "path": "racks/m462t/low_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462t/low_step",
@@ -1036,13 +1071,13 @@
           "path": "racks/m462t/middle_centre",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m462t/middle_decibels",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "dB"
         },
         {
           "path": "racks/m462t/middle_low",
@@ -1104,7 +1139,7 @@
           "path": "racks/m464/hf_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m464/hf_in",
@@ -1122,7 +1157,7 @@
           "path": "racks/m464/lf_hz",
           "kind": "number",
           "step": 0.0,
-          "unit": ""
+          "unit": "Hz"
         },
         {
           "path": "racks/m464/lf_in",
@@ -1165,10 +1200,21 @@
           "unit": "dB"
         },
         {
+          "path": "racks/m464v/family",
+          "kind": "enum",
+          "options": [
+            "bw",
+            "bes",
+            "lr"
+          ]
+        },
+        {
           "path": "racks/m464v/hz",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 22000.0,
+          "step": 1.0,
+          "unit": "Hz"
         },
         {
           "path": "racks/m464v/insert",
@@ -1213,14 +1259,29 @@
         {
           "path": "racks/m464v/slope",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 6.0,
+          "max": 48.0,
+          "step": 6.0,
+          "unit": "dB/oct"
+        },
+        {
+          "path": "racks/m464v/type",
+          "kind": "enum",
+          "options": [
+            "hp",
+            "lp",
+            "bp",
+            "notch",
+            "ap"
+          ]
         },
         {
           "path": "racks/m464v/width",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.05,
+          "max": 4.0,
+          "step": 0.05,
+          "unit": "oct"
         },
         {
           "path": "racks/m466s/adapt",
@@ -1285,26 +1346,34 @@
         {
           "path": "racks/m466s/reduction_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 40.0,
+          "step": 0.5,
+          "unit": "dB"
         },
         {
           "path": "racks/m466s/rls_ms",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 1000.0,
+          "step": 1.0,
+          "unit": "ms"
         },
         {
           "path": "racks/m466s/smooth",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%"
         },
         {
           "path": "racks/m466s/thld_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -10.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "dB"
         }
       ]
     }

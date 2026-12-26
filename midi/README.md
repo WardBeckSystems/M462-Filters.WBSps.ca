@@ -59,6 +59,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m404f/pre_gain_db` | number |
 | `racks/m404f/running` | number |
 | `racks/m404f/taps` | number |
+| `racks/m404f/type` | enum |
 | `racks/m462/eq_in` | bool |
 | `racks/m462/hf_bell` | bool |
 | `racks/m462/hf_gain_db` | number |
@@ -186,6 +187,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m464/out_drive` | number |
 | `racks/m464/pre_drive` | number |
 | `racks/m464/pre_gain_db` | number |
+| `racks/m464v/family` | enum |
 | `racks/m464v/hz` | number |
 | `racks/m464v/insert` | bool |
 | `racks/m464v/on` | bool |
@@ -194,6 +196,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m464v/pre_drive` | number |
 | `racks/m464v/pre_gain_db` | number |
 | `racks/m464v/slope` | number |
+| `racks/m464v/type` | enum |
 | `racks/m464v/width` | number |
 | `racks/m466s/adapt` | bool |
 | `racks/m466s/hum` | bool |
