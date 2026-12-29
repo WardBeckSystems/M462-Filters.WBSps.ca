@@ -1,0 +1,5 @@
+{
+ "skip": {
+  "docs/example.rs": "an example of use beside the documents; it needs a crate that this repository does not hold, so Clippy cannot build it"
+ }
+}
