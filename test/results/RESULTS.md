@@ -1,4 +1,4 @@
-# Test results: Filters.WBSps.ca
+# Test results: SUB MODULE - Filters.WBSps.ca
 
 Written by a real run of the tests (tools/proofs.mjs, format 1). Do not edit. A result counts only while its fingerprint matches the files; a skipped check is not a pass.
 
@@ -6,10 +6,10 @@ Written by a real run of the tests (tools/proofs.mjs, format 1). Do not edit. A 
 
 | Check | Result | Date (UTC) | Fingerprint | XTM commit | Note |
 |---|---|---|---|---|---|
-| api | SKIPPED | 2026-12-27T02:37:10Z | de40681af491 | 41e9a89719 | --no-api |
-| checks | SKIPPED | 2026-12-27T02:37:10Z | de40681af491 | 41e9a89719 | none listed |
-| golden | PASS | 2026-12-27T02:37:10Z | de40681af491 | 41e9a89719 | 3 view(s) as stored |
-| links | PASS | 2026-12-27T02:37:10Z | de40681af491 | 41e9a89719 | 4 pages, 65 links, external skipped |
-| rust | SKIPPED | 2026-12-27T02:37:10Z | de40681af491 | 41e9a89719 | --no-rust |
+| api | SKIPPED | 2026-12-31T19:31:24Z | 7adf635ed696 | d7595f9c86 | --no-api |
+| checks | SKIPPED | 2026-12-31T23:33:49Z | 7adf635ed696 | 882f8b4890 | none listed |
+| golden | PASS | 2026-12-31T23:33:49Z | 7adf635ed696 | 882f8b4890 | 3 view(s) as stored |
+| links | PASS | 2026-12-31T23:33:49Z | 7adf635ed696 | 882f8b4890 | 4 pages (built-in check: relative paths; no anchors, no outside hosts) |
+| rust | SKIPPED | 2026-12-31T19:31:24Z | 7adf635ed696 | d7595f9c86 | --no-rust |
 
 Tool versions of the last run: {"node":"24.11","chrome":"159","vite":"8.3.8"}
