@@ -1,0 +1,1244 @@
+{
+  "modules": [
+    {
+      "model": "M464",
+      "name": "High Pass Low Pass Filter",
+      "purpose": "The M464 cuts the very low and the very high tones. Use it to remove rumble from a microphone or hiss from an old recording. The two cuts have their own knob and key.",
+      "works": "The Audio Tap runs the M464 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Filtered at the end; the source flow does not change. The LF CUT removes the tones below its frequency, and the HF CUT removes the tones above its frequency. Each cut falls 18 dB for each octave.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Filtered, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF CUT",
+          "does": "Sets the frequency above which the tones go away: 500 Hz to 15 kHz in 11 steps. It starts at 10 kHz.",
+          "match": [
+            "hf"
+          ]
+        },
+        {
+          "name": "HF",
+          "does": "The red key puts the HF CUT in or out. It starts out. The lamp lights while it is in.",
+          "match": [
+            "hf_in"
+          ]
+        },
+        {
+          "name": "LF CUT",
+          "does": "Sets the frequency below which the tones go away: 27 Hz to 4 kHz in 11 steps. It starts at 100 Hz.",
+          "match": [
+            "lf"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "The red key puts the LF CUT in or out. It starts out. The lamp lights while it is in.",
+          "match": [
+            "lf_in"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove rumble from a microphone",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push LF until its lamp lights.",
+            "Set LF CUT to 70.",
+            "At an M470W, pick the .Filtered flow at HEADPHONE and push LISTEN.",
+            "Turn LF CUT up step by step until the voice gets thin.",
+            "Turn LF CUT one step back."
+          ],
+          "result": "The rumble is away, and the voice keeps its body."
+        },
+        {
+          "title": "make a telephone sound",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push LF and HF until both lamps light.",
+            "Set LF CUT to 330.",
+            "Set HF CUT to 3k."
+          ],
+          "result": "Only the middle tones pass, as on a telephone line."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The knobs turn, but the sound does not change.",
+          "cause": "Both keys are out. The module starts so.",
+          "remedy": "Push HF or LF until its lamp lights."
+        },
+        {
+          "sign": "There is almost no sound.",
+          "cause": "LF CUT stands above HF CUT, and nothing passes between them.",
+          "remedy": "Turn LF CUT down or HF CUT up."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M462",
+      "name": "Equalizer",
+      "purpose": "The M462 changes the tone of a sound in three bands: high, middle and low. Use it to make a dull voice clear or to take a boom away.",
+      "works": "The Audio Tap runs the M462 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. Each band has a frequency knob and a gain knob. HF and LF work on all tones beyond their frequency, or on a band around it with BELL in. MF always works around its frequency.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF gain",
+          "does": "Sets the gain of the high band, from −15 to +15 dB. It starts at 0 dB.",
+          "match": [
+            "hf_gain_db"
+          ]
+        },
+        {
+          "name": "HF frequency",
+          "does": "Sets the frequency of the high band, from 1.6 to 24 kHz. It starts at 8 kHz.",
+          "match": [
+            "hf_hz"
+          ]
+        },
+        {
+          "name": "HF BELL",
+          "does": "The white key makes the high band work only around its frequency. It starts out.",
+          "match": [
+            "hf_bell"
+          ]
+        },
+        {
+          "name": "MF gain",
+          "does": "Sets the gain of the middle band, from −15 to +15 dB. It starts at 0 dB.",
+          "match": [
+            "mf_gain_db"
+          ]
+        },
+        {
+          "name": "MF frequency",
+          "does": "Sets the frequency of the middle band, from 0.4 to 5.4 kHz. It starts at 1.2 kHz.",
+          "match": [
+            "mf_hz"
+          ]
+        },
+        {
+          "name": "HI Q",
+          "does": "The white key makes the middle band narrow. It starts out, for a wide band.",
+          "match": [
+            "mf_q_high"
+          ]
+        },
+        {
+          "name": "LF gain",
+          "does": "Sets the gain of the low band, from −15 to +15 dB. It starts at 0 dB.",
+          "match": [
+            "lf_gain_db"
+          ]
+        },
+        {
+          "name": "LF frequency",
+          "does": "Sets the frequency of the low band, from 25 to 400 Hz. It starts at 100 Hz.",
+          "match": [
+            "lf_hz"
+          ]
+        },
+        {
+          "name": "LF BELL",
+          "does": "The white key makes the low band work only around its frequency. It starts out.",
+          "match": [
+            "lf_bell"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "The red key puts the equalizer in or out. It starts in, and its lamp lights. When it is out, the sound goes straight through.",
+          "match": [
+            "eq_in"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "make a voice clearer",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push EQ until its lamp lights.",
+            "Set the MF frequency to 3 kHz.",
+            "Turn the MF gain up by 3 dB.",
+            "Turn the LF gain down until the voice does not boom.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The words in the .Equalized flow are easier to follow."
+        },
+        {
+          "title": "find and remove a bad tone",
+          "steps": [
+            "Push HI Q in.",
+            "Turn the MF gain up to +10 dB.",
+            "Turn the frequency knob slowly until the bad tone is loudest.",
+            "Turn the MF gain down below 0 until the tone is away."
+          ],
+          "result": "The bad tone is gone, and the tones beside it stay."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "A frequency knob turns, but nothing changes.",
+          "cause": "The gain of that band is 0 dB.",
+          "remedy": "Turn the gain knob of the band away from 0."
+        },
+        {
+          "sign": "The output distorts after a boost.",
+          "cause": "The boost makes the level too high for the next module.",
+          "remedy": "Turn the gain down, or lower the level before this module."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or EQ is out.",
+          "remedy": "Pick the .Equalized flow at the listener, and push EQ until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M404",
+      "name": "Hi-Lo Pass Equalizer",
+      "purpose": "The M404 cuts the low tones, the high tones or both, with one switch for the choice. Use it to limit a sound to the band that you need.",
+      "works": "The Audio Tap runs the M404 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Filtered at the end; the source flow does not change. Each cut falls 18 dB for each octave. SECTION selects which cuts work.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Filtered, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF CUT",
+          "does": "Sets the frequency above which the tones go away, in kHz: 0.5 to 12, or OFF. It starts at OFF.",
+          "match": [
+            "hf"
+          ]
+        },
+        {
+          "name": "SECTION",
+          "does": "Selects the cuts that work: HI for the high cut only, LO for the low cut only, or BOTH. It starts at BOTH.",
+          "match": [
+            "mode"
+          ]
+        },
+        {
+          "name": "LF CUT",
+          "does": "Sets the frequency below which the tones go away, in hundreds of Hz: 0.7 to 50, or OFF. It starts at OFF.",
+          "match": [
+            "lf"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "The white key puts the module in or out. It starts in, and the amber lamp lights. When it is out, the sound goes straight through.",
+          "match": [
+            "eq_on"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove rumble from a source",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push EQ until the amber lamp lights.",
+            "Set SECTION to BOTH.",
+            "Turn LF CUT from OFF to .7, then higher until the rumble is away.",
+            "At an M470W, pick the .Filtered flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The .Filtered flow has no rumble."
+        },
+        {
+          "title": "compare one cut with both cuts",
+          "steps": [
+            "Set HF CUT and LF CUT.",
+            "Set SECTION to HI and listen.",
+            "Set SECTION to LO and listen.",
+            "Set SECTION to BOTH."
+          ],
+          "result": "You hear what each cut does, and the two settings stay."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The LF CUT does nothing.",
+          "cause": "SECTION is at HI, or LF CUT is at OFF.",
+          "remedy": "Set SECTION to BOTH and turn LF CUT away from OFF."
+        },
+        {
+          "sign": "The module is in, but the sound does not change.",
+          "cause": "Both cuts start at OFF.",
+          "remedy": "Turn HF CUT or LF CUT away from OFF."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M462A",
+      "name": "Equalizer Module",
+      "purpose": "The M462A changes the tone in three bands and can add the warm distortion of an amplifier. Use it to give a voice or an instrument more character.",
+      "works": "The Audio Tap runs the M462A as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. The high band has two fixed frequencies, the middle band has a free one, and the low band has two fixed ones. OPAMP SAT adds soft distortion.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF 10k",
+          "does": "The white key sets the frequency of the high band: in for 10 kHz, out for 3 kHz. It starts in.",
+          "match": [
+            "hf_10k"
+          ]
+        },
+        {
+          "name": "HF gain",
+          "does": "Sets the gain of the high band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "hf_gain_db"
+          ]
+        },
+        {
+          "name": "OPAMP SAT",
+          "does": "Sets how much soft distortion the module adds, from 0 to 100 %. It starts at 20 %.",
+          "match": [
+            "drive_pct"
+          ]
+        },
+        {
+          "name": "MID frequency",
+          "does": "Sets the frequency of the middle band, from 200 Hz to 7 kHz. It starts at 1.2 kHz.",
+          "match": [
+            "mid_hz"
+          ]
+        },
+        {
+          "name": "MID gain",
+          "does": "Sets the gain of the middle band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "mid_gain_db"
+          ]
+        },
+        {
+          "name": "Q",
+          "does": "Sets the width of the middle band, from 0.6 to 2.5. It starts at 1.2. A higher value is narrower.",
+          "match": [
+            "mid_q"
+          ]
+        },
+        {
+          "name": "LF 150",
+          "does": "The white key sets the frequency of the low band: in for 150 Hz, out for 50 Hz. It starts out.",
+          "match": [
+            "lf_150"
+          ]
+        },
+        {
+          "name": "LF SHELF",
+          "does": "With this white key in, the low band works on all tones below its frequency. With it out, it works around the frequency. It starts in.",
+          "match": [
+            "lf_shelf"
+          ]
+        },
+        {
+          "name": "LF gain",
+          "does": "Sets the gain of the low band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "lf_gain_db"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "The red key puts the equalizer in or out. It starts in, and its lamp lights. When it is out, the sound goes straight through. This also removes the OPAMP SAT.",
+          "match": [
+            "eq_in"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice body and air",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push EQ until its lamp lights.",
+            "Push HF 10k in and turn the HF gain up by 3 dB.",
+            "Push LF 150 in and turn the LF gain up by 2 dB.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The .Equalized voice is fuller and more open."
+        },
+        {
+          "title": "add warmth to a clean sound",
+          "steps": [
+            "Set the three gain knobs to 0.",
+            "Turn OPAMP SAT up from 20 % in small steps.",
+            "Push EQ out and in to compare."
+          ],
+          "result": "The sound gets denser as you turn OPAMP SAT up."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The sound is a little distorted with all gains at 0.",
+          "cause": "OPAMP SAT starts at 20 %.",
+          "remedy": "Turn OPAMP SAT to 0 %."
+        },
+        {
+          "sign": "The LF gain makes a hump and not more bass.",
+          "cause": "LF SHELF is out.",
+          "remedy": "Push LF SHELF in."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or EQ is out.",
+          "remedy": "Pick the .Equalized flow at the listener, and push EQ until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M462B",
+      "name": "Parametric EQ",
+      "purpose": "The M462B changes the tone in four bands with a free frequency for each. Use it when three bands are not enough, for example on a guest with a difficult voice.",
+      "works": "The Audio Tap runs the M462B as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF and LF work on all tones beyond their frequency. HMF and LMF work around their frequency, with a width that you set. The output adds a small fixed amount of soft distortion.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF frequency",
+          "does": "Sets the frequency of the high band, from 3 to 16 kHz. It starts at 10 kHz.",
+          "match": [
+            "hf_hz"
+          ]
+        },
+        {
+          "name": "HF gain",
+          "does": "Sets the gain of the high band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "hf_gain_db"
+          ]
+        },
+        {
+          "name": "HMF frequency",
+          "does": "Sets the frequency of the high middle band, from 0.8 to 8 kHz. It starts at 3 kHz.",
+          "match": [
+            "hmf_hz"
+          ]
+        },
+        {
+          "name": "HMF Q",
+          "does": "Sets the width of the band, from 0.5 to 3. It starts at 1.2. A higher value is narrower.",
+          "match": [
+            "hmf_q"
+          ]
+        },
+        {
+          "name": "HMF gain",
+          "does": "Sets the gain of the high middle band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "hmf_gain_db"
+          ]
+        },
+        {
+          "name": "LMF frequency",
+          "does": "Sets the frequency of the low middle band, from 150 Hz to 2 kHz. It starts at 500 Hz.",
+          "match": [
+            "lmf_hz"
+          ]
+        },
+        {
+          "name": "LMF Q",
+          "does": "Sets the width of the band, from 0.5 to 3. It starts at 1.2.",
+          "match": [
+            "lmf_q"
+          ]
+        },
+        {
+          "name": "LMF gain",
+          "does": "Sets the gain of the low middle band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "lmf_gain_db"
+          ]
+        },
+        {
+          "name": "LF frequency",
+          "does": "Sets the frequency of the low band, from 30 to 400 Hz. It starts at 80 Hz.",
+          "match": [
+            "lf_hz"
+          ]
+        },
+        {
+          "name": "LF gain",
+          "does": "Sets the gain of the low band, from −14 to +14 dB. It starts at 0 dB.",
+          "match": [
+            "lf_gain_db"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "The red key puts the equalizer in or out. It starts in, and its lamp lights. When it is out, the sound goes straight through.",
+          "match": [
+            "eq_in"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove a boxy tone from a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push EQ until its lamp lights.",
+            "Turn LMF Q to 3.",
+            "Turn the LMF gain up to +10 dB.",
+            "Turn the LMF frequency slowly until the boxy tone is loudest.",
+            "Turn the LMF gain below 0 until the voice sounds free."
+          ],
+          "result": "The boxy tone is gone from the .Equalized flow."
+        },
+        {
+          "title": "make words clearer",
+          "steps": [
+            "Set the HMF frequency to 3 kHz and HMF Q to 1.",
+            "Turn the HMF gain up by 2 to 4 dB.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN.",
+            "Turn the HF gain down when S sounds get sharp."
+          ],
+          "result": "The words are clearer, and the S sounds stay soft."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "A frequency or Q knob does nothing.",
+          "cause": "The gain of that band is 0 dB.",
+          "remedy": "Turn the gain knob of the band away from 0."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or EQ is out.",
+          "remedy": "Pick the .Equalized flow at the listener, and push EQ until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M402B",
+      "name": "Effects Equalizer",
+      "purpose": "The M402B changes the tone with switches. Each click is a fixed step, so you can write a setting down and set it again. Use it for effects and for quick repairs.",
+      "works": "The Audio Tap runs the M402B as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF works on the tones above 5 kHz. PRES works around the frequency of its ring. LF works at the frequency of its ring, and LF CUT removes the tones below that same frequency.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF",
+          "does": "Sets the gain of the high tones. Left of 0 are boosts of 2 to 10 dB, right of 0 are cuts of 3 to 15 dB. It starts at 0.",
+          "match": [
+            "hf"
+          ]
+        },
+        {
+          "name": "PRES ring",
+          "does": "Sets the frequency of the PRES band: 0.7, 1.4, 2.5, 3.4 or 5 kHz. It starts at 2.5 kHz.",
+          "match": [
+            "pres_f"
+          ]
+        },
+        {
+          "name": "PRES",
+          "does": "Sets the gain of the PRES band, from −10 to +10 dB. It starts at 0.",
+          "match": [
+            "pres"
+          ]
+        },
+        {
+          "name": "LF ring",
+          "does": "Sets the frequency of LF and LF CUT: 70, 100, 150 or 250 Hz, or OFF. It starts at 100 Hz. OFF puts both out.",
+          "match": [
+            "lf_f"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "Sets the gain of the low tones. Left of 0 are boosts of 2 to 10 dB, right of 0 are cuts of 3 to 15 dB. It starts at 0.",
+          "match": [
+            "lf"
+          ]
+        },
+        {
+          "name": "LF CUT",
+          "does": "The white key removes the tones below the frequency of the LF ring, 12 dB for each octave. It starts out. Its lamp lights while it is in.",
+          "match": [
+            "lf_cut"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice more presence",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Turn the PRES ring to 2.5.",
+            "Turn PRES to +4.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN.",
+            "Turn the PRES ring to 3.4 or 1.4 and compare."
+          ],
+          "result": "The voice comes forward in the .Equalized flow."
+        },
+        {
+          "title": "remove rumble below a voice",
+          "steps": [
+            "Turn the LF ring to 70.",
+            "Push LF CUT until its lamp lights.",
+            "Turn the LF ring to 100 when rumble is left."
+          ],
+          "result": "The rumble is gone, and the voice keeps its body."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "LF and LF CUT do nothing.",
+          "cause": "The LF ring is at OFF.",
+          "remedy": "Turn the LF ring to a frequency."
+        },
+        {
+          "sign": "A turn to the right makes the sound darker.",
+          "cause": "On HF and LF, the boosts are at the left and the cuts are at the right.",
+          "remedy": "Turn the knob to the left of 0 for a boost."
+        },
+        {
+          "sign": "The .Equalized flow sounds the same as the source.",
+          "cause": "All switches are at 0, and LF CUT is out.",
+          "remedy": "Turn one of the switches away from 0."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The module has no key to put it out. Set all switches to 0 and LF CUT out for a flat sound."
+      ]
+    },
+    {
+      "model": "M401",
+      "name": "Noise Suppressor",
+      "purpose": "The M401 takes steady noise out of a sound: air conditioning, hiss or mains hum. Use it on a remote feed or an old recording.",
+      "works": "The Audio Tap runs the M401 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Denoised at the end; the source flow does not change. The module knows the noise from LEARN or follows it with ADAPT. In each narrow band it turns the sound down when only noise is there. HUM removes the mains tone and four harmonics apart from that. The output is late by 1024 samples, which is 21 ms at 48 kHz.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Denoised, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "12",
+          "does": "The amber lamp lights when more than 12 dB goes away.",
+          "match": [
+            "[data-ir-lamp=\"led12\"]"
+          ]
+        },
+        {
+          "name": "6",
+          "does": "The green lamp lights when more than 6 dB goes away.",
+          "match": [
+            "[data-ir-lamp=\"led6\"]"
+          ]
+        },
+        {
+          "name": "REDUCTION",
+          "does": "Sets the most that the module takes away, from 0 to 40 dB. It starts at 12 dB.",
+          "match": [
+            "reduction_db"
+          ]
+        },
+        {
+          "name": "NR",
+          "does": "The red key puts the noise reduction in or out. It starts in. The lamp above it lights when more than 3 dB goes away.",
+          "match": [
+            "nr"
+          ]
+        },
+        {
+          "name": "RLS",
+          "does": "Sets how slowly the module closes after a sound, from 10 to 1000 ms. It starts at 100 ms.",
+          "match": [
+            "rls_ms"
+          ]
+        },
+        {
+          "name": "THLD",
+          "does": "Sets how far above the noise a sound must be to pass, from −10 to +20 dB. It starts at +6 dB.",
+          "match": [
+            "thld_db"
+          ]
+        },
+        {
+          "name": "LEARN",
+          "does": "While this black key is in, the module measures the noise and reduces nothing. The amber lamp lights. Push it out to use the result.",
+          "match": [
+            "learn"
+          ]
+        },
+        {
+          "name": "ADAPT",
+          "does": "The white key lets the module follow the noise all the time. It starts in.",
+          "match": [
+            "adapt"
+          ]
+        },
+        {
+          "name": "SMOOTH",
+          "does": "Makes the reduction more even between bands, from 0 to 100. It starts at 60. Turn it up when you hear small tones in the noise.",
+          "match": [
+            "smooth"
+          ]
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows the level of the output. 0 VU is −20 dBFS.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "HUM",
+          "does": "The red key removes the mains tone and four harmonics. It starts out. It also works with NR out. The lamp lights while it is in.",
+          "match": [
+            "hum"
+          ]
+        },
+        {
+          "name": "50/60",
+          "does": "Sets the mains frequency for HUM: in for 60 Hz, out for 50 Hz. It starts at 50 Hz.",
+          "match": [
+            "hum60"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove steady noise from a feed",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push NR in.",
+            "Wait until only the noise plays, then push LEARN in.",
+            "Wait some seconds, then push LEARN out.",
+            "Turn REDUCTION up until the noise is low enough.",
+            "Turn THLD down when quiet words disappear."
+          ],
+          "result": "The lamps 6 and 12 light in the pauses, and the .Denoised flow has less noise."
+        },
+        {
+          "title": "remove mains hum",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set 50/60 to the mains of the place that sends.",
+            "Push HUM until its lamp lights.",
+            "Listen to the .Denoised flow."
+          ],
+          "result": "The hum and its harmonics are gone."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The noise does not go away.",
+          "cause": "LEARN is still in, and the module only measures.",
+          "remedy": "Push LEARN out, and look that its lamp goes out."
+        },
+        {
+          "sign": "The voice sounds hollow or under water.",
+          "cause": "REDUCTION or THLD is too high.",
+          "remedy": "Turn REDUCTION down, turn THLD down, or turn SMOOTH up."
+        },
+        {
+          "sign": "The hum stays.",
+          "cause": "50/60 is at the wrong mains frequency.",
+          "remedy": "Push 50/60 and listen again."
+        },
+        {
+          "sign": "The sound is late against the picture.",
+          "cause": "The module needs 1024 samples to measure.",
+          "remedy": "Delay the picture by the same time."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The module has no key to put it out. Push NR and HUM out to stop both functions."
+      ]
+    },
+    {
+      "model": "M462D",
+      "name": "McCURDY FILTER EQ155D",
+      "purpose": "The M462D changes the tone of a sound with two switches and a presence band. It has a wood face and works the same as the M462N. Use it on a voice, a line or a programme.",
+      "works": "The Audio Tap runs the M462D as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF and LF work in fixed steps on the high and the low tones. The presence band boosts or cuts around a frequency that you set. 60 Hz REJ takes out the mains tone.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF",
+          "does": "Sets the gain of the high tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "high_step"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "Sets the gain of the low tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "low_step"
+          ]
+        },
+        {
+          "name": "f",
+          "does": "Sets the frequency of the presence band, from 700 to 5000 Hz. It starts at 2000 Hz.",
+          "match": [
+            "PRESENCE f"
+          ]
+        },
+        {
+          "name": "Q",
+          "does": "Sets the width of the presence band, from MIN to MAX. It starts in the middle. MAX is the narrowest.",
+          "match": [
+            "PRESENCE Q"
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "does": "Sets how much the presence band boosts or cuts, from 0 to 10 dB. It starts at 0.",
+          "match": [
+            "[data-ir-kind=\"knob\"][aria-label^=\"LEVEL\"]"
+          ]
+        },
+        {
+          "name": "+ / −",
+          "does": "The toggle sets the presence band: + for a boost, − for a cut. It starts at +.",
+          "match": [
+            "presence_boost"
+          ]
+        },
+        {
+          "name": "IN / OUT",
+          "does": "The toggle puts the equalizer in or out. It starts at IN, which is up. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        },
+        {
+          "name": "ON / OFF light",
+          "does": "Lights while the module has power. It does not show the position of IN / OUT.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "60 Hz REJ",
+          "does": "The toggle removes a narrow band at 60 Hz. It starts out.",
+          "match": [
+            "hum_reject"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice more presence",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set IN / OUT up to IN.",
+            "Set + / − to +.",
+            "Turn f to 3000.",
+            "Turn LEVEL up to 4 dB.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice comes forward in the .Equalized flow."
+        },
+        {
+          "title": "cut a ringing tone",
+          "steps": [
+            "Set + / − to + and turn LEVEL up to 10.",
+            "Turn Q to MAX.",
+            "Turn f slowly until the ringing is loudest.",
+            "Set + / − to −.",
+            "Turn LEVEL down until only the ringing is away."
+          ],
+          "result": "The ringing tone is gone, and the rest of the sound stays."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "f and Q do nothing.",
+          "cause": "LEVEL is at 0.",
+          "remedy": "Turn LEVEL up."
+        },
+        {
+          "sign": "The light is on, but the equalizer does not work.",
+          "cause": "The light shows the power, and IN / OUT is at OUT.",
+          "remedy": "Set IN / OUT up to IN."
+        },
+        {
+          "sign": "A mains hum of 50 Hz stays.",
+          "cause": "60 Hz REJ works only at 60 Hz.",
+          "remedy": "Use HUM on an M401 with 50/60 out."
+        },
+        {
+          "sign": "The light is out and nothing works.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The boosts have steps of 2 dB, and the cuts have steps of 3 dB."
+      ]
+    },
+    {
+      "model": "M462N",
+      "name": "McCURDY FILTER EQ155A",
+      "purpose": "The M462N changes the tone of a sound with two switches and a presence band. It has a navy blue face and works the same as the M462D. Use it on a voice, a line or a programme.",
+      "works": "The Audio Tap runs the M462N as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF and LF work in fixed steps on the high and the low tones. The presence band boosts or cuts around a frequency that you set. 60 Hz REJ takes out the mains tone.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF",
+          "does": "Sets the gain of the high tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "high_step"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "Sets the gain of the low tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "low_step"
+          ]
+        },
+        {
+          "name": "f",
+          "does": "Sets the frequency of the presence band, from 700 to 5000 Hz. It starts at 2000 Hz.",
+          "match": [
+            "PRESENCE f"
+          ]
+        },
+        {
+          "name": "Q",
+          "does": "Sets the width of the presence band, from MIN to MAX. It starts in the middle. MAX is the narrowest.",
+          "match": [
+            "PRESENCE Q"
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "does": "Sets how much the presence band boosts or cuts, from 0 to 10 dB. It starts at 0.",
+          "match": [
+            "[data-ir-kind=\"knob\"][aria-label^=\"LEVEL\"]"
+          ]
+        },
+        {
+          "name": "+ / −",
+          "does": "The toggle sets the presence band: + for a boost, − for a cut. It starts at +.",
+          "match": [
+            "presence_boost"
+          ]
+        },
+        {
+          "name": "IN / OUT",
+          "does": "The toggle puts the equalizer in or out. It starts at IN, which is up. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        },
+        {
+          "name": "ON / OFF light",
+          "does": "Lights while the module has power. It does not show the position of IN / OUT.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "60 Hz REJ",
+          "does": "The toggle removes a narrow band at 60 Hz. It starts out.",
+          "match": [
+            "hum_reject"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a voice more presence",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set IN / OUT up to IN.",
+            "Set + / − to +.",
+            "Turn f to 3000.",
+            "Turn LEVEL up to 4 dB.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice comes forward in the .Equalized flow."
+        },
+        {
+          "title": "cut a ringing tone",
+          "steps": [
+            "Set + / − to + and turn LEVEL up to 10.",
+            "Turn Q to MAX.",
+            "Turn f slowly until the ringing is loudest.",
+            "Set + / − to −.",
+            "Turn LEVEL down until only the ringing is away."
+          ],
+          "result": "The ringing tone is gone, and the rest of the sound stays."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "f and Q do nothing.",
+          "cause": "LEVEL is at 0.",
+          "remedy": "Turn LEVEL up."
+        },
+        {
+          "sign": "The light is on, but the equalizer does not work.",
+          "cause": "The light shows the power, and IN / OUT is at OUT.",
+          "remedy": "Set IN / OUT up to IN."
+        },
+        {
+          "sign": "A mains hum of 50 Hz stays.",
+          "cause": "60 Hz REJ works only at 60 Hz.",
+          "remedy": "Use HUM on an M401 with 50/60 out."
+        },
+        {
+          "sign": "The light is out and nothing works.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The boosts have steps of 2 dB, and the cuts have steps of 3 dB."
+      ]
+    },
+    {
+      "model": "M462S",
+      "name": "McCURDY FILTER EQ150",
+      "purpose": "The M462S changes the tone with three switches. The middle switch does two jobs: presence at the left, and more low tones at the right. Use it for quick tone changes on a line.",
+      "works": "The Audio Tap runs the M462S as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF and LF work in fixed steps, 6 dB for each octave. PRES lifts a band at 3 or 6 kHz, and MLF lifts the tones below 100 Hz.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF",
+          "does": "Sets the gain of the high tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "high_step"
+          ]
+        },
+        {
+          "name": "PRES / MLF",
+          "does": "Turned to the left, it boosts the presence by 2 to 8 dB. Turned to the right, it boosts the tones below 100 Hz by 2 to 8 dB. It starts at 0.",
+          "match": [
+            "presence_step"
+          ]
+        },
+        {
+          "name": "3K Hz / 6K Hz",
+          "does": "The toggle sets the frequency of PRES. It starts at 3K Hz. It does not change MLF.",
+          "match": [
+            "presence_high"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "Sets the gain of the low tones. Left of 0 it cuts 3, 6, 9, 12 or 15 dB. Right of 0 it boosts 2, 4, 6, 8 or 10 dB. It starts at 0.",
+          "match": [
+            "low_step"
+          ]
+        },
+        {
+          "name": "OUT / IN",
+          "does": "The toggle puts the module in or out. It starts at IN, which is right. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "make a voice clearer",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Set OUT / IN across to IN.",
+            "Set the presence toggle to 3K Hz.",
+            "Turn PRES / MLF two clicks to the left.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The words come forward in the .Equalized flow."
+        },
+        {
+          "title": "give a thin sound more weight",
+          "steps": [
+            "Turn PRES / MLF two clicks to the right.",
+            "Turn LF up one click when it needs more.",
+            "Set OUT / IN to OUT and to IN to compare."
+          ],
+          "result": "The sound has more low tones."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The toggle 3K Hz / 6K Hz does nothing.",
+          "cause": "PRES / MLF is at 0 or at the MLF side.",
+          "remedy": "Turn PRES / MLF to the left of 0."
+        },
+        {
+          "sign": "You need presence and MLF together.",
+          "cause": "One switch sets both, so only one works at a time.",
+          "remedy": "Use PRES for the presence and LF for the low tones."
+        },
+        {
+          "sign": "The switches turn, but the sound does not change.",
+          "cause": "OUT / IN is at OUT, or you listen to the source flow.",
+          "remedy": "Set OUT / IN to IN, and pick the .Equalized flow at the listener."
+        },
+        {
+          "sign": "Nothing on the face works.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The module has no lamp. The position of OUT / IN shows if it is in."
+      ]
+    },
+    {
+      "model": "M462T",
+      "name": "McCURDY FILTER EQ8991",
+      "purpose": "The M462T changes the tone in three bands with equal steps of 2 dB. Use it when you want the same steps up and down in each band.",
+      "works": "The Audio Tap runs the M462T as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Equalized at the end; the source flow does not change. HF works on the high tones, LF works on the low tones, and MID works around 6 or 3 kHz.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Equalized, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "HF",
+          "does": "Sets the gain of the high tones, from −10 to +10 dB in steps of 2 dB. It starts at OFF, which is 0.",
+          "match": [
+            "high_step"
+          ]
+        },
+        {
+          "name": "MID",
+          "does": "Sets the gain of the middle band, from −10 to +10 dB in steps of 2 dB. It starts at OFF.",
+          "match": [
+            "middle_step"
+          ]
+        },
+        {
+          "name": "6KHz / 3KHz",
+          "does": "The green key sets the frequency of MID: out for 6 kHz, in for 3 kHz. It starts out.",
+          "match": [
+            "middle_low"
+          ]
+        },
+        {
+          "name": "LF",
+          "does": "Sets the gain of the low tones, from −10 to +10 dB in steps of 2 dB. It starts at OFF.",
+          "match": [
+            "low_step"
+          ]
+        },
+        {
+          "name": "OUT / IN",
+          "does": "The red key puts the module in or out. It starts at IN. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "make a dull voice clear",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push the red key to IN.",
+            "Push the green key in for 3 kHz.",
+            "Turn MID to +4.",
+            "At an M470W, pick the .Equalized flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The voice is clearer in the .Equalized flow."
+        },
+        {
+          "title": "make a sharp recording softer",
+          "steps": [
+            "Push the green key out for 6 kHz.",
+            "Turn MID to −4.",
+            "Turn HF to −2 or lower.",
+            "Push the red key out and in to compare."
+          ],
+          "result": "The recording sounds softer in the high tones."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The green key does nothing.",
+          "cause": "MID is at OFF.",
+          "remedy": "Turn MID away from OFF."
+        },
+        {
+          "sign": "The knobs turn, but the sound does not change.",
+          "cause": "The red key is at OUT, or you listen to the source flow.",
+          "remedy": "Push the red key to IN, and pick the .Equalized flow at the listener."
+        },
+        {
+          "sign": "Nothing on the face works.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}
