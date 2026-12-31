@@ -25,7 +25,7 @@ const LOW_FREQUENCY = ['250', '150', '100', '70', 'OFF'];
 
 /** Makes a step switch with its legends spread evenly over `arc`. Why: each control of the M402B is a switch. */
 const stepSwitch = (key: string, label: string, legends: string[], at: [number, number], diameter: number, arc: [number, number], more: Partial<PanelKnob> = {}): PanelKnob => ({
-  kind: 'knob', key, label, at, d: diameter, arc, cap: 'black', min: 0, max: legends.length - 1, step: 1, ticks: legends.length,
+  kind: 'knob', key, label, at, diameter: diameter, arc, cap: 'black', minimum: 0, maximum: legends.length - 1, step: 1, ticks: legends.length,
   scale: legends.map((legend, position): [number, string] => [position, legend]), fmt: (value: number) => legends[Math.round(value)] ?? '', ...more,
 });
 
@@ -52,7 +52,7 @@ const gainSwitch = (key: string, legends: string[], at: [number, number], more: 
 const band = (name: string, frequency: [string, string, string[]] | null, gainSetting: [string, string[]], down: number): PanelItem[] => {
   const at = pluginAt(V176, 88, down);
   return [
-    { kind: 'text', at: [at[0], +(at[1] + FREQUENCY_LEGEND_RADIUS + 0.6).toFixed(2)], s: name, size: 2.8 },
+    { kind: 'text', at: [at[0], +(at[1] + FREQUENCY_LEGEND_RADIUS + 0.6).toFixed(2)], text: name, size: 2.8 },
     ...(frequency ? [stepSwitch(frequency[0], frequency[1], frequency[2], at, RING, FREQUENCY_ARC, { wing: true, ticks: 0, scaleRadius: FREQUENCY_LEGEND_RADIUS, small: true })] : []),
     gainSwitch(gainSetting[0], gainSetting[1], at, { onRing: !!frequency }),
   ];
@@ -60,14 +60,14 @@ const band = (name: string, frequency: [string, string, string[]] | null, gainSe
 /** The LF CUT row, where the other filters have their IN row: "LF" letter over letter, the white key, a wire, the lamp. Why: the rows line up across the rack. */
 const cutHeight = inRowHeight(WINDOW), cutKey = 11.5, cutLamp = +(WIDTH * 0.597).toFixed(2);
 const M402B_PANEL: Panel = {
-  w: WIDTH, ...WINDOW,
+  width: WIDTH, ...WINDOW,
   items: [
     ...band('HF', null, ['hf', SHELF_LEGENDS], HIGH_GAIN_DOWN),
     ...band('PRES', ['pres_f', 'kHz', PRESENCE_FREQUENCY], ['pres', PRESENCE], PRESENCE_GAIN_DOWN),
     ...band('LF', ['lf_f', 'Hz', LOW_FREQUENCY], ['lf', SHELF_LEGENDS], LOW_GAIN_DOWN),
-    { kind: 'text', at: [+(cutKey - 7.5).toFixed(2), cutHeight], s: 'LF', size: 2.5, down: true },
+    { kind: 'text', at: [+(cutKey - 7.5).toFixed(2), cutHeight], text: 'LF', size: 2.5, down: true },
     { kind: 'wire', from: [cutKey, cutHeight], to: [cutLamp, cutHeight] },
-    { kind: 'push', key: 'lf_cut', label: 'LF CUT', at: [cutKey, cutHeight], d: 8.4, colour: 'white' },
+    { kind: 'push', key: 'lf_cut', label: 'LF CUT', at: [cutKey, cutHeight], diameter: 8.4, colour: 'white' },
     { kind: 'led', label: 'LF CUT', at: [cutLamp, cutHeight], colour: 'red', when: ['lf_cut'] },
   ],
 };

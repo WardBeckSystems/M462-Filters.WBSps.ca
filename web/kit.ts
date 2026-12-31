@@ -20,7 +20,7 @@ export const frequencyLegends = (frequencies: number[], off?: number) => frequen
  * Why: the M464 and M404 have rotary cut switches, not continuous knobs.
  */
 export const cut = (key: string, label: string, legends: string[], at: [number, number], diameter: number, cap: PanelKnob['cap']): PanelKnob => ({
-  kind: 'knob', key, label, at, d: diameter, cap, min: 0, max: legends.length - 1, step: 1, ticks: legends.length, fmt: (value) => legends[Math.round(value)] ?? '',
+  kind: 'knob', key, label, at, diameter: diameter, cap, minimum: 0, maximum: legends.length - 1, step: 1, ticks: legends.length, fmt: (value) => legends[Math.round(value)] ?? '',
   scale: legends.map((legend, position) => [position, legend] as [number, string]),
 });
 
@@ -52,7 +52,7 @@ export const equaliserKeyName = (keyAcross: number, height: number): PanelItem =
  * Used by: `equaliserKeyName`, and through src/modules/insert-kit.ts by the faces of the other module repositories.
  */
 export const keyName = (name: string, at: [number, number], side: 'left' | 'right' = 'left', gap = 7.5, size = 2.5): PanelItem =>
-  ({ kind: 'text', at: [+(at[0] + (side === 'left' ? -gap : gap)).toFixed(2), at[1]], s: name, size, down: true });
+  ({ kind: 'text', at: [+(at[0] + (side === 'left' ? -gap : gap)).toFixed(2), at[1]], text: name, size, down: true });
 /**
  * Makes the IN row of a panel `panelWidth` millimetres wide: `EQ`, the key, a wire, and the lamp.
  *
@@ -66,7 +66,7 @@ export const inRow = (panelWidth: number, height: number, key: string, label: st
   return [
     equaliserKeyName(keyAcross, height),
     { kind: 'wire', from: [keyAcross, height], to: [lampAcross, height] },
-    { kind: 'push', key, label, at: [keyAcross, height], d: 8.4, colour: keyColour },
+    { kind: 'push', key, label, at: [keyAcross, height], diameter: 8.4, colour: keyColour },
     { kind: 'led', label, at: [lampAcross, height], colour: lamp, when: [key] },
   ];
 };
@@ -87,19 +87,19 @@ export const V462: PluginScale = { k: 178 / 702, len: 702 }, V176: PluginScale =
 /** Changes plugin units (`across`, `down`) to panel millimetres (across, then up). Why: the panel draws in millimetres from the bottom. */
 export const pluginAt = (scale: PluginScale, across: number, down: number): [number, number] => [+(across * scale.k).toFixed(2), +((scale.len - down) * scale.k).toFixed(2)];
 /** The range of a knob: its key, label, limits, log or linear travel, step and unit. Why: `pluginKnob` and `along` share it. */
-export type Range = { key: string; label: string; min: number; max: number; log?: boolean; step?: number; unit?: string };
+export type Range = { key: string; label: string; minimum: number; maximum: number; log?: boolean; step?: number; unit?: string };
 /** Gives the value at place `place` (0 … 1) along the travel of a knob. Why: the scale legends are given as places on the travel. */
-export const along = (range: Range, place: number) => (range.log ? range.min * (range.max / range.min) ** place : range.min + (range.max - range.min) * place);
+export const along = (range: Range, place: number) => (range.log ? range.minimum * (range.maximum / range.minimum) ** place : range.minimum + (range.maximum - range.minimum) * place);
 /** Makes a knob at plugin units, large or small, with its scale at places along the travel. Why: the VST-style faces place knobs as editor.rs does. */
 export const pluginKnob = (pluginScale: PluginScale, range: Range, across: number, down: number, large: boolean, cap: PanelKnob['cap'], scale: [number, string][], ticks: number): PanelKnob => ({
-  kind: 'knob', ...range, cap, ticks, at: pluginAt(pluginScale, across, down), d: +((large ? 58 : 42) * pluginScale.k).toFixed(2),
+  kind: 'knob', ...range, cap, ticks, at: pluginAt(pluginScale, across, down), diameter: +((large ? 58 : 42) * pluginScale.k).toFixed(2),
   scale: scale.map(([place, legend]) => [along(range, place), legend] as [number, string]),
 });
 /** Makes a push key at plugin units. Why: the VST-style faces place keys as editor.rs does. */
 export const pluginPush = (scale: PluginScale, key: string, label: string, across: number, down: number, large: boolean, colour: 'red' | 'white' | 'black'): PanelItem =>
-  ({ kind: 'push', key, label, at: pluginAt(scale, across, down), d: +((large ? 39 : 28) * scale.k).toFixed(2), colour });
+  ({ kind: 'push', key, label, at: pluginAt(scale, across, down), diameter: +((large ? 39 : 28) * scale.k).toFixed(2), colour });
 /** Makes a text at plugin units, with its size in plugin units. Why: the VST-style faces place legends as editor.rs does. */
-export const pluginText = (scale: PluginScale, across: number, down: number, text: string, size: number): PanelItem => ({ kind: 'text', at: pluginAt(scale, across, down), s: text, size: +(size * scale.k).toFixed(2) });
+export const pluginText = (scale: PluginScale, across: number, down: number, text: string, size: number): PanelItem => ({ kind: 'text', at: pluginAt(scale, across, down), text: text, size: +(size * scale.k).toFixed(2) });
 /** Makes a wire between two points in plugin units. Why: the VST-style faces draw wires as editor.rs does. */
 export const pluginWire = (scale: PluginScale, start: [number, number], end: [number, number]): PanelItem => ({ kind: 'wire', from: pluginAt(scale, start[0], start[1]), to: pluginAt(scale, end[0], end[1]) });
 
@@ -130,9 +130,9 @@ export const gains = (first: number, pitch: number, gainCount: number) => Array.
 /** The scale legends of a ±14 decibels gain knob. No 0: the name of the band is there (`pluginElbow`). Why: the M462A and M462B gains share it. */
 export const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.75, '+7'], [1, '+14']];
 /** Gives a gain range of ±`most` decibels in 0.5 decibels steps. Why: each equaliser band has one. */
-export const decibelRange = (key: string, most: number): Range => ({ key, label: 'dB', min: -most, max: most, step: 0.5, unit: 'dB' });
+export const decibelRange = (key: string, most: number): Range => ({ key, label: 'dB', minimum: -most, maximum: most, step: 0.5, unit: 'dB' });
 /** Gives a log frequency range in hertz. Why: each swept band has one. */
-export const frequencyRange = (key: string, lowest: number, highest: number): Range => ({ key, label: 'Hz', min: lowest, max: highest, log: true, unit: 'Hz' });
+export const frequencyRange = (key: string, lowest: number, highest: number): Range => ({ key, label: 'Hz', minimum: lowest, maximum: highest, log: true, unit: 'Hz' });
 
 /**
  * The heights of the high and low frequency gains, as fractions of the panel from the top. The middle gains have equal spaces

@@ -28,49 +28,49 @@ import { across } from '../../src/modules/insert-kit';
 
 /** The M466S panel, moved 5 millimetres across as the M466 is. Why: the holes are where the M466 has them. */
 const M466S_PANEL: Panel = {
-  w: 57, top: 199, bottom: 20,
+  width: 57, top: 199, bottom: 20,
   items: across([
     // The REDUCTION 12 / 6 lamps.
     { kind: 'led', label: 'REDUCTION over 12 dB', at: [10.94, 192.58], colour: 'amber', meter: 'led12' },
-    { kind: 'text', at: [4.2, 192.58], s: '12' },
-    { kind: 'text', at: [11, 186.9], s: 'REDUCE', size: 2.3 },
+    { kind: 'text', at: [4.2, 192.58], text: '12' },
+    { kind: 'text', at: [11, 186.9], text: 'REDUCE', size: 2.3 },
     { kind: 'led', label: 'REDUCTION over 6 dB', at: [10.87, 181.17], colour: 'green', meter: 'led6' },
-    { kind: 'text', at: [4.2, 181.17], s: '6' },
+    { kind: 'text', at: [4.2, 181.17], text: '6' },
     // REDUCTION, the NR lamp above its red key, and `RLS`.
-    { kind: 'knob', flute: true, key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
+    { kind: 'knob', flute: true, key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], diameter: 11, cap: 'black', minimum: 0, maximum: 40, step: 0.5, unit: 'dB',
       scale: [[0, '0'], [10, '10'], [20, '20'], [30, '30'], [40, '40']] },
-    { kind: 'text', at: [12, 154.4], s: 'REDUCTION', size: 2.3 },
+    { kind: 'text', at: [12, 154.4], text: 'REDUCTION', size: 2.3 },
     { kind: 'led', label: 'NR (reducing over 3 dB)', at: [10.94, 146.24], colour: 'red', meter: 'nr_led', when: ['nr'] },
     { kind: 'wire', from: [10.94, 146.24], to: [10.94, 133] },
-    { kind: 'push', key: 'nr', label: 'NR (noise reduction in / out)', at: [10.94, 133], d: 9.2, colour: 'red' },
-    { kind: 'text', at: [3, 133], s: 'NR', size: 2.3, down: true },
-    { kind: 'knob', flute: true, key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'black', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
-    { kind: 'text', at: [34, 134.4], s: 'RLS' },
+    { kind: 'push', key: 'nr', label: 'NR (noise reduction in / out)', at: [10.94, 133], diameter: 9.2, colour: 'red' },
+    { kind: 'text', at: [3, 133], text: 'NR', size: 2.3, down: true },
+    { kind: 'knob', flute: true, key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], diameter: 11, cap: 'black', minimum: 10, maximum: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
+    { kind: 'text', at: [34, 134.4], text: 'RLS' },
     // `THLD`.
-    { kind: 'knob', flute: true, key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
+    { kind: 'knob', flute: true, key: 'thld_db', label: 'THLD', at: [33.53, 181.17], diameter: 11, cap: 'black', minimum: -10, maximum: 20, step: 0.5, unit: 'dB',
       scale: [[-10, '-10'], [0, '0'], [10, '+10'], [20, '+20']] },
-    { kind: 'text', at: [34, 169.2], s: 'THLD' },
+    { kind: 'text', at: [34, 169.2], text: 'THLD' },
     // LEARN (black, with its amber lamp), ADAPT (white), SMOOTH (the large black knob).
     // The lamp is above its key: on the left it covered the L of LEARN.
     { kind: 'led', label: 'LEARNING', at: [10.79, 124.6], colour: 'amber', meter: 'learning', size: 3.4 },
-    { kind: 'push', key: 'learn', label: 'LEARN (in: learn the noise, play only the noise; out: use it)', at: [10.79, 115.58], d: 9.2, colour: 'black' },
-    { kind: 'text', at: [3, 115.58], s: 'LEARN', size: 2.3, down: true },
-    { kind: 'push', key: 'adapt', label: 'ADAPT (follow the noise all the time)', at: [10.87, 99.51], d: 9.2, colour: 'white' },
-    { kind: 'text', at: [10.9, 92.3], s: 'ADAPT', size: 2.2 },
-    { kind: 'knob', flute: true, key: 'smooth', label: 'SMOOTH', at: [33.77, 115.04], d: 15, min: 0, max: 100, step: 1, unit: '%', ticks: 11, scale: [[0, '0'], [100, '100']] },
-    { kind: 'text', at: [34, 102.4], s: 'SMOOTH' },
+    { kind: 'push', key: 'learn', label: 'LEARN (in: learn the noise, play only the noise; out: use it)', at: [10.79, 115.58], diameter: 9.2, colour: 'black' },
+    { kind: 'text', at: [3, 115.58], text: 'LEARN', size: 2.3, down: true },
+    { kind: 'push', key: 'adapt', label: 'ADAPT (follow the noise all the time)', at: [10.87, 99.51], diameter: 9.2, colour: 'white' },
+    { kind: 'text', at: [10.9, 92.3], text: 'ADAPT', size: 2.2 },
+    { kind: 'knob', flute: true, key: 'smooth', label: 'SMOOTH', at: [33.77, 115.04], diameter: 15, minimum: 0, maximum: 100, step: 1, unit: '%', ticks: 11, scale: [[0, '0'], [100, '100']] },
+    { kind: 'text', at: [34, 102.4], text: 'SMOOTH' },
     // HUM: the lamp above its red key, and the 50 / 60 key (white) next to it.
     // The small square VU shows the output, between ADAPT and HUM (user, 2026-12-09: "this needs the smal square vu
     // meter"). It has a black bezel (user, 2026-12-09: "it can be larger and have a black bezel"; insert-rack.css).
     // It is as wide as the module (user, 2026-12-12: "the meter here can be the width of the modules").
-    { kind: 'vu', at: [23.5, 68], w: 50, h: 35, meter: 'vu', square: true },
+    { kind: 'vu', at: [23.5, 68], width: 50, height: 35, meter: 'vu', square: true },
     { kind: 'led', label: 'HUM', at: [11.18, 40.82], colour: 'red', when: ['hum'] },
     { kind: 'wire', from: [11.18, 50.5], to: [11.18, 45] },
-    { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 29.0], d: 9.2, colour: 'red' },
-    { kind: 'text', at: [3, 29.0], s: 'HUM', size: 2.3, down: true },
-    { kind: 'push', key: 'hum60', label: '60 Hz mains (out: 50 Hz)', at: [34, 35.93], d: 9.2, colour: 'white' },
-    { kind: 'text', at: [27.6, 28.6], s: '50', size: 2.2 },
-    { kind: 'text', at: [40.4, 28.6], s: '60', size: 2.2 },
+    { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 29.0], diameter: 9.2, colour: 'red' },
+    { kind: 'text', at: [3, 29.0], text: 'HUM', size: 2.3, down: true },
+    { kind: 'push', key: 'hum60', label: '60 Hz mains (out: 50 Hz)', at: [34, 35.93], diameter: 9.2, colour: 'white' },
+    { kind: 'text', at: [27.6, 28.6], text: '50', size: 2.2 },
+    { kind: 'text', at: [40.4, 28.6], text: '60', size: 2.2 },
   ], 5),
   // There is no `INS` key (user, 2026-12-09: "the `INS` button can go away", "and things move down"). The module is always in.
 };

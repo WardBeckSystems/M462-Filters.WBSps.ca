@@ -19,7 +19,7 @@ const band = (bandData: Band, gainDown: number): PanelItem[] => [
   ...pluginElbow(V176, [50, gainDown - DROP], [126, gainDown], bandData.name),
   ...(bandData.q ? [
     pluginWire(V176, [50, gainDown - DROP], [50, gainDown - DROP + QUALITY_UNDER]),
-    pluginKnob(V176, { key: `${bandData.key}_q`, label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, gainDown - DROP + QUALITY_UNDER, false, 'black', QUALITY_LEGENDS, 6),
+    pluginKnob(V176, { key: `${bandData.key}_q`, label: 'Q', minimum: 0.5, maximum: 3, step: 0.05 }, 50, gainDown - DROP + QUALITY_UNDER, false, 'black', QUALITY_LEGENDS, 6),
     pluginText(V176, 50, gainDown - DROP + QUALITY_UNDER + 25, 'Q', 10),
   ] : []),
   pluginKnob(V176, frequencyRange(`${bandData.key}_hz`, ...bandData.hz), 50, gainDown - DROP, false, bandData.cap, bandData.scale, 9),
@@ -35,7 +35,7 @@ const BANDS: Band[] = [
 const WINDOW = { top: 172, bottom: 18 };
 const HIGH_DOWN = downAt(V176, WINDOW, HIGH_FREQUENCY_AT), LOW_DOWN = downAt(V176, WINDOW, LOW_FREQUENCY_AT);
 const M462B_PANEL: Panel = {
-  w: +(176 * V176.k).toFixed(2), ...WINDOW,
+  width: +(176 * V176.k).toFixed(2), ...WINDOW,
   items: [
     ...gains(HIGH_DOWN, (LOW_DOWN - HIGH_DOWN) / 3, 4).flatMap((gainDown, bandIndex) => band(BANDS[bandIndex], gainDown)),
     ...inRow(+(176 * V176.k).toFixed(2), inRowHeight({ top: 172, bottom: 18 }), 'eq_in', 'EQ IN'),
@@ -47,22 +47,22 @@ export const M462B: InsertFace = {
   id: 'M462B', label: 'Parametric EQ', inKey: 'eq_in', panel: M462B_PANEL,
   groups: [
     { title: 'LF', controls: [
-      { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 9, label: 'Hz', min: 30, max: 400, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 9, label: 'Hz', minimum: 30, maximum: 400, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', minimum: -14, maximum: 14, step: 0.5, unit: 'dB' },
     ] },
     { title: 'LMF', controls: [
-      { kind: 'knob', key: 'lmf_hz', cap: 'yellow', ticks: 9, label: 'Hz', min: 150, max: 2000, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'lmf_q', ticks: 6, label: 'Q', min: 0.5, max: 3, step: 0.05 },
-      { kind: 'knob', key: 'lmf_gain_db', cap: 'yellow', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'lmf_hz', cap: 'yellow', ticks: 9, label: 'Hz', minimum: 150, maximum: 2000, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'lmf_q', ticks: 6, label: 'Q', minimum: 0.5, maximum: 3, step: 0.05 },
+      { kind: 'knob', key: 'lmf_gain_db', cap: 'yellow', label: 'dB', minimum: -14, maximum: 14, step: 0.5, unit: 'dB' },
     ] },
     { title: 'HMF', controls: [
-      { kind: 'knob', key: 'hmf_hz', cap: 'amber', ticks: 9, label: 'Hz', min: 800, max: 8000, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'hmf_q', ticks: 6, label: 'Q', min: 0.5, max: 3, step: 0.05 },
-      { kind: 'knob', key: 'hmf_gain_db', cap: 'amber', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'hmf_hz', cap: 'amber', ticks: 9, label: 'Hz', minimum: 800, maximum: 8000, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'hmf_q', ticks: 6, label: 'Q', minimum: 0.5, maximum: 3, step: 0.05 },
+      { kind: 'knob', key: 'hmf_gain_db', cap: 'amber', label: 'dB', minimum: -14, maximum: 14, step: 0.5, unit: 'dB' },
     ] },
     { title: 'HF', controls: [
-      { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 9, label: 'Hz', min: 3000, max: 16000, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -14, max: 14, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 9, label: 'Hz', minimum: 3000, maximum: 16000, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', minimum: -14, maximum: 14, step: 0.5, unit: 'dB' },
     ] },
   ],
 };

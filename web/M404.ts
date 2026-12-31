@@ -13,14 +13,14 @@ import { frequencyLegends, cut, inRowHeight, inRow } from './kit';
  * and EQUALIZER ON with its lamp, on a 1.58 in panel. Why: there is no hole trace, so the parts come from the drawing.
  */
 const M404_PANEL: Panel = {
-  w: 40.13, top: 152, bottom: 14,
+  width: 40.13, top: 152, bottom: 14,
   items: [
     cut('hf', 'HF CUT', ['.5', '1', '2', '3', '4', '5', '6', '8', '10', '12', 'OFF'], [20, 135.7], 17, 'black'),
-    { kind: 'text', at: [20, 122.6], s: 'HF CUT ×1K', size: 2.4 },
-    { kind: 'knob', key: 'mode', label: 'SECTION', values: ['hi', 'both', 'lo'], at: [20, 95.2], d: 17, min: 0, max: 2, step: 1, ticks: 3,
+    { kind: 'text', at: [20, 122.6], text: 'HF CUT ×1K', size: 2.4 },
+    { kind: 'knob', key: 'mode', label: 'SECTION', values: ['hi', 'both', 'lo'], at: [20, 95.2], diameter: 17, minimum: 0, maximum: 2, step: 1, ticks: 3,
       fmt: (position) => ['HI', 'BOTH', 'LO'][Math.round(position)] ?? '', scale: [[0, 'HI'], [1, 'BOTH'], [2, 'LO']] },
     cut('lf', 'LF CUT', ['OFF', '.7', '1', '1.5', '2.5', '5', '10', '20', '30', '40', '50'], [20, 53.6], 17, 'black'),
-    { kind: 'text', at: [20, 40.5], s: 'LF CUT ×100', size: 2.4 },
+    { kind: 'text', at: [20, 40.5], text: 'LF CUT ×100', size: 2.4 },
     ...inRow(40.13, inRowHeight({ top: 152, bottom: 14 }), 'eq_on', 'EQUALIZER ON', 'white', 'amber'),
   ],
 };

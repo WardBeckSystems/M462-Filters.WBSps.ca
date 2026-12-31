@@ -30,7 +30,7 @@ const bandWire = (gainDown: number, name: string, from = 65): PanelItem[] => [
   pluginText(V462, ...turned(gainDown + 43, 112), name, 13),
 ];
 const M462_PANEL: Panel = {
-  w: +(159 * V462.k).toFixed(2), ...M462_WINDOW,
+  width: +(159 * V462.k).toFixed(2), ...M462_WINDOW,
   items: [
     pluginWire(V462, turned(62, 62), turned(62, 105)),
     ...bandWire(HIGH_GAIN_DOWN, 'HF'), ...bandWire(MIDDLE_GAIN_DOWN, 'MF'), ...bandWire(LOW_GAIN_DOWN, 'LF', 84),
@@ -63,18 +63,18 @@ export const M462: InsertFace = {
   groups: [
     { title: 'LF', controls: [
       { kind: 'key', key: 'lf_bell', label: 'BELL' },
-      { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 6, label: 'Hz', min: 25, max: 400, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 6, label: 'Hz', minimum: 25, maximum: 400, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', minimum: -15, maximum: 15, step: 0.5, unit: 'dB' },
     ] },
     { title: 'MF', controls: [
       { kind: 'key', key: 'mf_q_high', label: 'HI Q' },
-      { kind: 'knob', key: 'mf_hz', cap: 'yellow', ticks: 8, label: 'Hz', min: 400, max: 5400, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'mf_gain_db', cap: 'yellow', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'mf_hz', cap: 'yellow', ticks: 8, label: 'Hz', minimum: 400, maximum: 5400, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'mf_gain_db', cap: 'yellow', label: 'dB', minimum: -15, maximum: 15, step: 0.5, unit: 'dB' },
     ] },
     { title: 'HF', controls: [
       { kind: 'key', key: 'hf_bell', label: 'BELL' },
-      { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 8, label: 'Hz', min: 1600, max: 24000, log: true, unit: 'Hz' },
-      { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+      { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 8, label: 'Hz', minimum: 1600, maximum: 24000, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', minimum: -15, maximum: 15, step: 0.5, unit: 'dB' },
     ] },
   ],
 };

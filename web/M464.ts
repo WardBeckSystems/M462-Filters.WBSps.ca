@@ -15,21 +15,21 @@ import { frequencyLegends, cut } from './kit';
  * Why: the face must look like the module.
  */
 const M464_PANEL: Panel = {
-  w: 53.54, top: 178, bottom: 30,
+  width: 53.54, top: 178, bottom: 30,
   // The legends are small: eleven of them stand around a 12 millimetres knob.
   // All parts are 5.5 millimetres across, so that they are on the centre of the panel (user, 2026-12-09: "m464 should be centered").
   items: [
     { ...cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [26.81, 154.37], 12, 'red'), small: true },
-    { kind: 'text', at: [26.81, 142.6], s: 'Hz', size: 2.3 },
+    { kind: 'text', at: [26.81, 142.6], text: 'Hz', size: 2.3 },
     { kind: 'wire', from: [17.00, 125.98], to: [37.31, 125.98] },
-    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [17.00, 125.98], d: 8.4, colour: 'red' },
-    { kind: 'text', at: [9.50, 125.98], s: 'HF', size: 2.5, down: true },
+    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [17.00, 125.98], diameter: 8.4, colour: 'red' },
+    { kind: 'text', at: [9.50, 125.98], text: 'HF', size: 2.5, down: true },
     { kind: 'led', label: 'HF CUT in', at: [37.31, 125.98], colour: 'red', when: ['hf_in'] },
     { ...cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [26.73, 68.75], 12, 'green'), small: true },
-    { kind: 'text', at: [26.73, 57], s: 'Hz', size: 2.3 },
+    { kind: 'text', at: [26.73, 57], text: 'Hz', size: 2.3 },
     { kind: 'wire', from: [17.00, 35.5], to: [37.46, 35.5] },
-    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [17.00, 35.5], d: 8.4, colour: 'red' },
-    { kind: 'text', at: [9.50, 35.5], s: 'LF', size: 2.5, down: true },
+    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [17.00, 35.5], diameter: 8.4, colour: 'red' },
+    { kind: 'text', at: [9.50, 35.5], text: 'LF', size: 2.5, down: true },
     { kind: 'led', label: 'LF CUT in', at: [37.46, 35.5], colour: 'red', when: ['lf_in'] },
   ],
 };

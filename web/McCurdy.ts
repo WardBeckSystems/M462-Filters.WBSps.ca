@@ -38,15 +38,15 @@ const SHELF_MEANING = ['CUT 15 dB', 'CUT 12 dB', 'CUT 9 dB', 'CUT 6 dB', 'CUT 3 
  * Why: the McCurdy HF / LF / PRES controls are rotary switches that click between their printed positions.
  */
 const stepped = (key: string, label: string, legends: string[], at: [number, number], diameter: number, meaning: (position: number) => string, extra: Partial<PanelKnob> = {}): PanelKnob => ({
-  kind: 'knob', key, label, at, d: diameter, cap: 'black', min: 0, max: legends.length - 1, step: 1, ticks: 0,
+  kind: 'knob', key, label, at, diameter: diameter, cap: 'black', minimum: 0, maximum: legends.length - 1, step: 1, ticks: 0,
   fmt: (value) => meaning(Math.round(value)), scale: legends.map((legend, position) => [position, legend] as [number, string]), ...extra,
 });
 
 /** Engraved text. */
-const text = (words: string, at: [number, number], size = 2.6): PanelItem => ({ kind: 'text', at, s: words, size });
+const text = (words: string, at: [number, number], size = 2.6): PanelItem => ({ kind: 'text', at, text: words, size });
 
 /** The McCurdy badge slot: html key "badge", `width` millimetres wide. */
-const badge = (at: [number, number], width: number): PanelItem => ({ kind: 'html', key: 'badge', at, w: width });
+const badge = (at: [number, number], width: number): PanelItem => ({ kind: 'html', key: 'badge', at, width: width });
 
 /**
  * The period McCurdy badge of the faces: the elongated outline, wide at the top, the big "m" and the small "cCURDY"
@@ -66,14 +66,14 @@ const faceHtml = (model: string) => () => ({
   model: `<span class="ir-t mc-face-model" style="font-size:calc(var(--u) * 3.9)">${model}</span>`,
 });
 /** The model slot: html key "model". */
-const modelSlot = (at: [number, number]): PanelItem => ({ kind: 'html', key: 'model', at, w: 22 });
+const modelSlot = (at: [number, number]): PanelItem => ({ kind: 'html', key: 'model', at, width: 22 });
 
 /**
  * The EQ155 panel (the EQ155A photo, laid out to the module): HF and LF switches, the PRESENCE row (f, Q), LEVEL with
  * its + / − toggle, then IN / OUT, the ON / OFF light and `60 Hz REJ`, the model and the badge.
  */
 const equaliser155Panel = (model: string): Panel => ({
-  w: WIDTH, top: TOP, bottom: BOTTOM,
+  width: WIDTH, top: TOP, bottom: BOTTOM,
   items: [
     text('HF−', [7.5, 167], 3), text('HF+', [46, 167], 3),
     stepped('high_step', 'HF', SHELF_LEGENDS, [26.8, 152], 18, (position) => `HF ${SHELF_MEANING[position]}`),
@@ -82,18 +82,18 @@ const equaliser155Panel = (model: string): Panel => ({
     { kind: 'wire', from: [3, 110.5], to: [50.5, 110.5] },
     text('PRESENCE', [26.8, 105.5], 3.1),
     text('f', [5.5, 101], 3.1), text('Q', [48.5, 101], 3.1),
-    { kind: 'knob', key: 'presence_frequency', label: 'PRESENCE f', at: [13.5, 92.5], d: 13, cap: 'black', min: 700, max: 5000, log: true, unit: 'Hz', ticks: 0, scale: [[700, '700'], [5000, '5K']] },
-    { kind: 'knob', key: 'presence_quality', label: 'PRESENCE Q', at: [39.5, 92.5], d: 13, cap: 'black', min: 0, max: 1, step: 0.01, ticks: 0, fmt: (value) => (value < 0.02 ? 'MIN' : value > 0.98 ? 'MAX' : `${Math.round(value * 100)} %`), scale: [[0, 'Min'], [1, 'Max']] },
+    { kind: 'knob', key: 'presence_frequency', label: 'PRESENCE f', at: [13.5, 92.5], diameter: 13, cap: 'black', minimum: 700, maximum: 5000, log: true, unit: 'Hz', ticks: 0, scale: [[700, '700'], [5000, '5K']] },
+    { kind: 'knob', key: 'presence_quality', label: 'PRESENCE Q', at: [39.5, 92.5], diameter: 13, cap: 'black', minimum: 0, maximum: 1, step: 0.01, ticks: 0, fmt: (value) => (value < 0.02 ? 'MIN' : value > 0.98 ? 'MAX' : `${Math.round(value * 100)} %`), scale: [[0, 'Min'], [1, 'Max']] },
     text('LEVEL', [26.8, 78.5], 3.1),
-    { kind: 'knob', key: 'presence_level', label: 'LEVEL', at: [13.5, 66.5], d: 13, cap: 'black', min: 0, max: 10, step: 0.1, unit: 'dB', ticks: 0, scale: [[0, '0'], [10, '10']] },
+    { kind: 'knob', key: 'presence_level', label: 'LEVEL', at: [13.5, 66.5], diameter: 13, cap: 'black', minimum: 0, maximum: 10, step: 0.1, unit: 'dB', ticks: 0, scale: [[0, '0'], [10, '10']] },
     text('+', [44.5, 73], 3.4), text('−', [44.5, 60.5], 3.4),
-    { kind: 'push', key: 'presence_boost', label: 'LEVEL + (boost) / − (cut)', at: [38.5, 66.5], d: 5.2, colour: 'black' },
+    { kind: 'push', key: 'presence_boost', label: 'LEVEL + (boost) / − (cut)', at: [38.5, 66.5], diameter: 5.2, colour: 'black' },
     { kind: 'wire', from: [3, 56.5], to: [50.5, 56.5] },
     text('IN', [11.5, 53.5], 2.8), text('OUT', [11.5, 38.5], 2.8),
-    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [11.5, 47], d: 5.2, colour: 'black' },
+    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [11.5, 47], diameter: 5.2, colour: 'black' },
     { kind: 'led', label: 'ON / OFF', at: [25.5, 47], colour: 'red', meter: 'lamp', size: 3.6 },
     text('60 Hz Rej', [40.5, 53.5], 2.8), text('OUT', [40.5, 38.5], 2.8),
-    { kind: 'push', key: 'hum_reject', label: '60 Hz REJ', at: [40.5, 47], d: 5.2, colour: 'black' },
+    { kind: 'push', key: 'hum_reject', label: '60 Hz REJ', at: [40.5, 47], diameter: 5.2, colour: 'black' },
     modelSlot([13, 32.5]),
     badge([40.5, 32.5], 12),
   ],
@@ -106,9 +106,9 @@ const EQ155_GROUPS: InsertFace['groups'] = [
     { kind: 'steps', key: 'low_step', label: 'LF', legends: SHELF_LEGENDS },
   ] },
   { title: 'PRESENCE', controls: [
-    { kind: 'knob', key: 'presence_frequency', label: 'f', min: 700, max: 5000, log: true, unit: 'Hz' },
-    { kind: 'knob', key: 'presence_quality', label: 'Q', min: 0, max: 1, step: 0.01 },
-    { kind: 'knob', key: 'presence_level', label: 'LEVEL', min: 0, max: 10, step: 0.1, unit: 'dB' },
+    { kind: 'knob', key: 'presence_frequency', label: 'f', minimum: 700, maximum: 5000, log: true, unit: 'Hz' },
+    { kind: 'knob', key: 'presence_quality', label: 'Q', minimum: 0, maximum: 1, step: 0.01 },
+    { kind: 'knob', key: 'presence_level', label: 'LEVEL', minimum: 0, maximum: 10, step: 0.1, unit: 'dB' },
     { kind: 'key', key: 'presence_boost', label: '+', title: 'LEVEL + (boost) / − (cut)' },
   ] },
   { title: 'SWITCHES', controls: [
@@ -132,7 +132,7 @@ export const M462D: InsertFace = equaliser155('M462D', 'EQ155D');
  * Everything on the centre line of the panel, 26.8 (user, 2026-12-20: "the knobs need to be centered").
  */
 const EQ150_PANEL: Panel = {
-  w: WIDTH, top: TOP, bottom: BOTTOM,
+  width: WIDTH, top: TOP, bottom: BOTTOM,
   items: [
     badge([26.8, 166], 14),
     text('−', [8.3, 155.5], 3.2), text('+', [45.3, 155.5], 3.2),
@@ -142,12 +142,12 @@ const EQ150_PANEL: Panel = {
     stepped('presence_step', 'PRES', PRESENCE_LEGENDS, [26.8, 106], 16.5, (position) => (position < 4 ? `PRES +${PRESENCE_LEGENDS[position]} dB` : position > 4 ? `MLF +${PRESENCE_LEGENDS[position]} dB` : '0')),
     text('PRES', [8.8, 95], 2.8), text('MLF', [44.8, 95], 2.8),
     text('3K Hz', [9.8, 86.5], 2.6), text('6K Hz', [43.8, 86.5], 2.6),
-    { kind: 'push', key: 'presence_high', label: 'PRES 3K Hz / 6K Hz', at: [26.8, 86.5], d: 5.2, colour: 'black' },
+    { kind: 'push', key: 'presence_high', label: 'PRES 3K Hz / 6K Hz', at: [26.8, 86.5], diameter: 5.2, colour: 'black' },
     text('−', [8.3, 76], 3.2), text('+', [45.3, 76], 3.2),
     stepped('low_step', 'LF', SHELF_LEGENDS, [26.8, 62.5], 16.5, (position) => `LF ${SHELF_MEANING[position]}`),
     text('LF', [26.8, 50.5], 2.8),
     text('OUT', [11.8, 44], 2.8), text('IN', [41.8, 44], 2.8),
-    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [26.8, 44], d: 5.2, colour: 'black' },
+    { kind: 'push', key: 'insert', label: 'IN / OUT', at: [26.8, 44], diameter: 5.2, colour: 'black' },
     modelSlot([26.8, 35]),
   ],
 };
@@ -182,17 +182,17 @@ const threeBandMeaning = (band: string) => (position: number) => `${position ===
 
 /** The three-band panel (the green-background photo, stood upright): HF, the mid band with its key, LF with OUT / IN. */
 const THREE_BAND_PANEL: Panel = {
-  w: WIDTH, top: TOP, bottom: BOTTOM,
+  width: WIDTH, top: TOP, bottom: BOTTOM,
   items: [
     text('HF−', [6, 140], 3), text('HF+', [47.5, 140], 3),
     stepped('high_step', 'HF', THREE_BAND_LEGENDS, [27, 151], 17, threeBandMeaning('HF'), { arc: THREE_BAND_ARC, ticks: 11 }),
     text('−', [6, 106], 3.4), text('+', [47.5, 106], 3.4),
     stepped('middle_step', 'MID', THREE_BAND_LEGENDS, [27, 117], 17, threeBandMeaning('MID'), { arc: THREE_BAND_ARC, ticks: 11 }),
-    { kind: 'push', key: 'middle_low', label: 'MID 6 KHz / 3 KHz (latched)', at: [18, 97], d: 6.5, colour: 'red' },
+    { kind: 'push', key: 'middle_low', label: 'MID 6 KHz / 3 KHz (latched)', at: [18, 97], diameter: 6.5, colour: 'red' },
     text('□ 6KHz', [35, 100], 2.6), text('■ 3KHz', [35, 94], 2.6),
     text('LF−', [6, 72], 3), text('LF+', [47.5, 72], 3),
     stepped('low_step', 'LF', THREE_BAND_LEGENDS, [27, 83], 17, threeBandMeaning('LF'), { arc: THREE_BAND_ARC, ticks: 11 }),
-    { kind: 'push', key: 'insert', label: 'OUT / IN (latched)', at: [18, 63], d: 6.5, colour: 'red' },
+    { kind: 'push', key: 'insert', label: 'OUT / IN (latched)', at: [18, 63], diameter: 6.5, colour: 'red' },
     text('□ OUT', [34, 66], 2.6), text('■ IN', [34, 60], 2.6),
     badge([27, 40], 14),
     // the EQ8991's front prints no model: the slot stays unprinted (css/components/insert-rack.css)
