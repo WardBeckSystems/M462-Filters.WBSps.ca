@@ -120,6 +120,8 @@ const EQ155_GROUPS: InsertFace['groups'] = [
 /** Gives the EQ155 face `model` (EQ155A or EQ155D) as rack module `id`. */
 const equaliser155 = (id: string, model: string): InsertFace => ({
   id, label: `McCURDY FILTER ${model}`, panel: equaliser155Panel(model), groups: EQ155_GROUPS, html: faceHtml(model), homage: model,
+  // the A / B key of the rack (XTM (Ward-Beck XTM console) issue 445): between the model name and the badge, where the panel is free
+  pairAt: [29.5, 33],
 });
 
 /** The McCurdy EQ155A (navy). */
@@ -155,6 +157,8 @@ const EQ150_PANEL: Panel = {
 /** The McCurdy EQ150 (silver, blue silk-screen). */
 export const M462S: InsertFace = {
   id: 'M462S', label: 'McCURDY FILTER EQ150', panel: EQ150_PANEL, html: faceHtml('EQ150'), homage: 'EQ150',
+  // the A / B key of the rack (XTM issue 445): right of the model name, inside the printed frame
+  pairAt: [44.5, 35],
   groups: [
     { title: 'EQ150', controls: [
       { kind: 'steps', key: 'high_step', label: 'HF', legends: SHELF_LEGENDS },
